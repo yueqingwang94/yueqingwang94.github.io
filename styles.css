@@ -1,20 +1,22 @@
 /*----------- Global Variables ----------*/
 
 :root {
-  --color-black: #050301;
-  --color-black-rgb: 5, 3, 1;
-  --color-black-soft: #12100e;
-  --color-charcoal: #1e1a17;
+  /* Midnight: the blue-black of the night sky in the site's Milky Way photo (#080D16), so the page and the
+     photos read as one sky. */
+  --color-black: #03060C;
+  --color-black-rgb: 3, 6, 12;
+  --color-black-soft: #0C111B;
+  --color-charcoal: #161C28;
   --color-white-soft: #f7f3ee;
   --color-white-soft-rgb: 247, 243, 238;
   --color-white-rgb: 255, 255, 255;
   --color-accent-100: #c9d6ea;
   --color-accent-100-rgb: 201, 214, 234;
   --color-accent-300: #5c7394;
-  /* Dark graphite page. Text colours were picked to pass WCAG AA (4.5:1) on every surface below. */
-  --page-bg: #0D0E10;
-  --surface-1: #15171A;
-  --surface-2: #1E2125;
+  /* Midnight page. Text colours pass WCAG AA (4.5:1) on every surface below; the smallest, text-3, is 6.4:1. */
+  --page-bg: #090D15;
+  --surface-1: #111724;
+  --surface-2: #19202E;
   --line-1: rgba(255, 255, 255, 0.1);
   --text-1: #F7F3EE;
   --text-2: #C9C9C7;
@@ -24,7 +26,7 @@
   --accent-rgb: var(--color-accent-100-rgb);
   --accent-deep: var(--color-accent-300);
   --accent-fill: var(--color-accent-100);
-  --on-accent-fill: #0D0E10;
+  --on-accent-fill: #090D15;
   --tint-rgb: var(--color-white-rgb);
   /* Meteors: a white head and tail with a pale blue glow. */
   --meteor-head-rgb: var(--color-white-rgb);
@@ -91,7 +93,7 @@ button:focus-visible {
   padding: 10px 16px;
   border-radius: 10px;
   background: var(--color-white-soft);
-  color: #0D0E10;
+  color: #090D15;
   font-weight: 600;
   text-decoration: none;
   transform: translateY(-160%);
@@ -1220,7 +1222,7 @@ span {
   min-height: 56px;
   padding: 0 8px 0 22px;
   border-radius: 16px;
-  background: rgba(var(--nav-glass-rgb, 21, 23, 26), 0.82);
+  background: rgba(var(--nav-glass-rgb, 17, 23, 36), 0.82);
   -webkit-backdrop-filter: saturate(160%) blur(14px);
   backdrop-filter: saturate(160%) blur(14px);
   box-shadow: 0 0 0 1px var(--line-1), 0 10px 28px rgba(0, 0, 0, var(--shadow-strength));
@@ -1422,6 +1424,11 @@ main > section {
   --bs-link-color-rgb: 138, 90, 16;
   --bs-link-hover-color-rgb: 36, 36, 36;
   --nav-glass-rgb: 250, 250, 250;
+  /* The book photo in its header and the footer keep a warm ink black instead of the homepage's midnight. */
+  --color-black: #050301;
+  --color-black-rgb: 5, 3, 1;
+  --color-black-soft: #12100e;
+  --color-charcoal: #1e1a17;
   /* Amber meteors, like sparks: bright enough over the dark header, deep enough to show on paper. */
   --meteor-head-rgb: 240, 178, 74;
   --meteor-tail-rgb: 205, 136, 34;
