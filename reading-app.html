@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-reading">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#EEEDE7" />
+
+  <link rel="preload" as="image" href="images/reading-header.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&amp;family=Source+Sans+3:wght@300..700&amp;family=Zhi+Mang+Xing&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="navigation-orbit.js" defer></script>
+  <script src="logo-swirl.js" defer></script>
+  <script src="meteor-shower.js" defer></script>
+  <script src="scroll-scatter.js" defer></script>
+  <script src="case-nav.js" defer></script>
+
+  <title>Online Book Reading App | Yueqing Wang</title>
+  <meta name="description" content="Case study: an online book reading app that helps people build a lasting reading habit, from survey research and personas to wireframes, user testing and 24 final screens." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Online Book Reading App · Case study by Yueqing Wang" />
+  <meta property="og:description" content="From survey research and personas to wireframes, user testing and 24 final screens." />
+  <meta property="og:image" content="images/project-preview.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+</head>
+
+<body class="page-layout">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header project-page-header p-4 p-lg-5" id="home" data-meteors>
+    <div class="meteor-field" aria-hidden="true"></div>
+    <div class="container">
+      <div class="top-nav d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
+        <a href="index.html" class="brand-logo" aria-label="Yueqing Wang">
+          <span class="logo-text logo-cn" lang="zh-Hans" aria-hidden="true">王曰庆</span>
+          <span class="logo-text logo-en" aria-hidden="true">Yueqing Wang</span>
+        </a>
+
+        <nav aria-label="Primary navigation">
+          <ul class="nav-links d-flex flex-wrap gap-4 list-unstyled mb-0">
+            <li>
+              <a href="index.html">
+                <img src="images/planeticons/earth.png" alt="" class="nav-planet" width="12" height="12" decoding="async" />
+                <span class="nav-label">Home</span>
+              </a>
+            </li>
+            <li>
+              <a href="index.html#featured">
+                <img src="images/planeticons/icons8-neptune-58.png" alt="" class="nav-planet" width="12" height="12" decoding="async" />
+                <span class="nav-label">Projects</span>
+              </a>
+            </li>
+            <li>
+              <a href="#contact">
+                <img src="images/planeticons/Venus.png" alt="" class="nav-planet" width="12" height="12" decoding="async" />
+                <span class="nav-label">Contact</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <section class="project-hero-section py-5">
+        <div class="row align-items-center g-5 py-4 py-lg-5">
+          <div class="col-lg-5">
+            <p class="project-detail-kicker mb-3">Case Study</p>
+
+            <h1 class="project-detail-title mb-3">
+              <span class="hero-split-a">Online Book</span> <span class="hero-split-b">Reading App</span>
+            </h1>
+
+            <p class="project-detail-date mb-0">
+              November 2024 - January 2025
+            </p>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="project-overview-card">
+              <h2 class="project-overview-title mb-3">Overview</h2>
+
+              <p class="project-overview-text mb-0">
+                Reading requires self-discipline, and many people find it difficult to maintain the habit consistently.
+                While existing book reading apps offer access to a wide range of books, most focus only on basic reading
+                features. This project aims to create a more enjoyable and engaging reading experience that encourages
+                users to build a stronger reading habit and spend more time with the app.
+              </p>
+              <dl class="project-meta">
+                <div><dt>Role</dt><dd>UX research, UI design, prototyping</dd></div>
+                <div><dt>Platform</dt><dd>Mobile app</dd></div>
+                <div><dt>Tools</dt><dd>Figma</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- Section bar: stays at the top while you read, and shows where you are. -->
+    <nav class="case-nav" aria-label="Case study sections">
+      <div class="case-nav-inner">
+        <a class="case-nav-title" href="#home">Online Book Reading App</a>
+        <ul class="case-nav-links">
+          <li><a href="#design-background">Background</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#personas">Personas</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#insights">Insights</a></li>
+          <li><a href="#ideation">Ideation</a></li>
+          <li><a href="#wireframes">Wireframes</a></li>
+          <li><a href="#user-testing">Testing</a></li>
+          <li><a href="#style-guide">Style guide</a></li>
+          <li><a href="#final-design">Final design</a></li>
+        </ul>
+      </div>
+    </nav>
+    <!-- Section 3: design background. A split card: a small space scene with the title, then the problem. -->
+    <section class="bg-split mt-5" id="design-background" aria-labelledby="bg-title">
+      <div class="bg-visual">
+        <span class="bg-planet" aria-hidden="true"></span>
+        <span class="bg-ring" aria-hidden="true"></span>
+        <div class="bg-visual-text" data-reveal>
+          <p class="bg-kicker">Problem space</p>
+          <h2 class="bg-title" id="bg-title">Design Background</h2>
+        </div>
+      </div>
+
+      <div class="bg-copy" data-reveal style="--i: 1">
+        <p class="case-lead">Users are looking for online reading that is more interesting and engaging.</p>
+        <p class="case-text mb-0">
+          A hobby only sticks when it is enjoyable, and reading can be a hard one to build. That is why our reading
+          app needs to offer a more interesting, interactive way to read.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 4: research -->
+    <section class="featured-project case-section mt-5" id="research" aria-labelledby="research-title">
+      <div class="container py-5 px-4 px-lg-5">
+        <div class="row g-4 g-lg-5">
+          <div class="col-lg-4">
+            <div class="case-heading" data-reveal>
+              <h2 class="section-title" id="research-title">Research</h2>
+              <h3 class="project-title mb-0">Getting in touch with users</h3>
+            </div>
+          </div>
+
+          <div class="col-lg-8">
+            <div class="case-body" data-reveal style="--i: 1">
+              <p class="case-text">
+                I have a strong passion for reading, both online and in print, and I finish about one book a month.
+                Reading to gain new knowledge and experiences is a genuinely enjoyable process for me. To learn how
+                other people feel about it, I surveyed a range of readers about their habits.
+              </p>
+
+              <h4 class="case-subhead">What I asked</h4>
+              <ol class="case-questions">
+                <li>Do you read?</li>
+                <li>How often do you read?</li>
+                <li>What do you enjoy most about reading?</li>
+                <li>What do you enjoy least?</li>
+                <li>What features would make reading online better for you?</li>
+                <li>What do you feel you have not gained from reading yet?</li>
+              </ol>
+
+              <p class="case-text">
+                I wanted to understand how readers at every level feel about reading, and to find new features that
+                could make their experience better.
+              </p>
+
+              <h4 class="case-subhead">Two groups of readers</h4>
+              <ul class="case-groups">
+                <li class="case-group"><span class="case-group-num">Under 6</span><span class="case-group-label">books a year</span></li>
+                <li class="case-group"><span class="case-group-num">Over 6</span><span class="case-group-label">books a year</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: personas, one from each survey group. Two cards on the page, no outer card.
+         The heading is for screen readers only; the cards speak for themselves. -->
+    <section class="persona-section mt-5" id="personas" aria-labelledby="personas-title">
+      <h2 class="visually-hidden" id="personas-title">Personas</h2>
+      <div class="persona-grid">
+        <article class="persona" aria-labelledby="persona-jessica" data-reveal style="--i: 1">
+          <div class="persona-head">
+            <span class="persona-avatar" aria-hidden="true">JL</span>
+            <div>
+              <h3 class="persona-name" id="persona-jessica">Jessica Lee</h3>
+              <p class="persona-role">Paralegal at a law firm · 20s · Urban area</p>
+            </div>
+          </div>
+          <p class="persona-group">Under 6 books a year</p>
+
+          <dl class="persona-facts">
+            <div><dt>Books a year</dt><dd>3–6</dd></div>
+            <div><dt>Format</dt><dd>Mostly online, on Apple Books</dd></div>
+            <div><dt>Genres</dt><dd>Mystery, legal thrillers, contemporary fiction</dd></div>
+            <div><dt>When</dt><dd>Daily commute and lunch breaks</dd></div>
+          </dl>
+
+          <h4 class="persona-label">Reading experience</h4>
+          <p class="persona-text">
+            As a busy professional, Jessica likes how Apple Books lets her make the most of her limited free
+            time, reading on her commute and over lunch.
+          </p>
+
+          <h4 class="persona-label">Social interaction</h4>
+          <p class="persona-text">
+            She enjoys talking about stories and ideas with colleagues during office small talk. But she gets
+            frustrated when a colleague recommends a book that is not available on her app.
+          </p>
+
+          <h4 class="persona-label">App preferences</h4>
+          <p class="persona-text">
+            She wants an audio reading function so she can listen while she works, and more fun, interactive
+            features, like gamification and community discussions in the app.
+          </p>
+        </article>
+
+        <article class="persona" aria-labelledby="persona-alex" data-reveal style="--i: 2">
+          <div class="persona-head">
+            <span class="persona-avatar" aria-hidden="true">AT</span>
+            <div>
+              <h3 class="persona-name" id="persona-alex">Alex Thompson</h3>
+              <p class="persona-role">Assistant college teacher · Middle-aged · Lives near campus</p>
+            </div>
+          </div>
+          <p class="persona-group">Over 6 books a year</p>
+
+          <dl class="persona-facts">
+            <div><dt>Books a year</dt><dd>12–15</dd></div>
+            <div><dt>Format</dt><dd>Half online, on Kindle</dd></div>
+            <div><dt>Genres</dt><dd>Fiction, non-fiction, self-help, biographies</dd></div>
+            <div><dt>When</dt><dd>Mostly on weekends</dd></div>
+          </dl>
+
+          <h4 class="persona-label">Reading experience</h4>
+          <p class="persona-text">
+            Alex reads on his Kindle, especially on weekends when he has time to get lost in a book. He loves
+            exploring new stories, ideas and knowledge across a wide range of titles.
+          </p>
+
+          <h4 class="persona-label">Social interaction</h4>
+          <p class="persona-text">
+            As an educator, he loves sharing what he reads with students, friends and colleagues. He once wrote
+            letters to pen pals, sharing detailed reflections on the books he read.
+          </p>
+
+          <h4 class="persona-label">App preferences</h4>
+          <p class="persona-text">
+            He has no complaints about his current reading app, but he wishes it felt like his pen pal days: one
+            place to share thoughts and connect with people who enjoy the same books.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 6: key features. A phone sketch in the middle; the four groups are numbered callouts around it,
+         and the same numbers mark where each feature lives in the app. -->
+    <section class="featured-project kfx mt-5" id="features" aria-labelledby="features-title">
+      <svg class="sgx-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <symbol id="ft-message" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+          <symbol id="ft-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+          <symbol id="ft-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></symbol>
+          <symbol id="ft-bookmark" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+          <symbol id="ft-volume" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></symbol>
+          <symbol id="ft-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+        </defs>
+      </svg>
+
+      <div class="container py-5 px-4 px-lg-5">
+        <div class="section-heading" data-reveal>
+          <h2 class="section-title" id="features-title">Key Features</h2>
+          <h3 class="project-title mb-0">What readers asked for</h3>
+        </div>
+
+        <div class="kfx-layout">
+          <div class="kfx-col">
+            <article class="kfx-item" aria-labelledby="kfx-sharing" data-reveal style="--i: 1">
+              <div class="kfx-head">
+                <span class="kfx-icon" aria-hidden="true"><svg class="feature-i"><use href="#ft-message" /></svg><span class="kfx-num">1</span></span>
+                <h4 class="kfx-name" id="kfx-sharing">Sharing</h4>
+              </div>
+              <ul class="kfx-list">
+                <li>See what other readers think about a book</li>
+                <li>Comment on a single quote, sentence or paragraph</li>
+                <li>Reply to other readers’ comments</li>
+              </ul>
+            </article>
+
+            <article class="kfx-item" aria-labelledby="kfx-search" data-reveal style="--i: 2">
+              <div class="kfx-head">
+                <span class="kfx-icon" aria-hidden="true"><svg class="feature-i"><use href="#ft-search" /></svg><span class="kfx-num">2</span></span>
+                <h4 class="kfx-name" id="kfx-search">Search optimization</h4>
+              </div>
+              <ul class="kfx-list">
+                <li>A wider search scope</li>
+                <li>See what friends and people you talk to are reading</li>
+                <li>Hot books</li>
+                <li>Better book categories</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="kfx-phone" aria-hidden="true" data-reveal>
+            <div class="kfx-screen">
+              <span class="kfx-island"></span>
+              <div class="ph-search"><svg class="ph-i"><use href="#ft-search" /></svg><span class="ph-line ph-w60"></span><b class="ph-dot">2</b></div>
+              <div class="ph-chips"><span class="is-on">Hot</span><span>Friends</span><span>Mystery</span></div>
+              <div class="ph-page">
+                <span class="ph-line ph-title"></span>
+                <span class="ph-line"></span>
+                <span class="ph-line ph-mark"></span>
+                <span class="ph-line ph-w80"></span>
+                <span class="ph-comment"><svg class="ph-i"><use href="#ft-message" /></svg>12</span>
+                <b class="ph-dot">1</b>
+              </div>
+              <div class="ph-scene">
+                <span class="ph-voice"><svg class="ph-i"><use href="#ft-volume" /></svg>Listen</span>
+                <b class="ph-dot">3</b>
+              </div>
+              <div class="ph-shelf">
+                <i style="--h: 34px; --b: #8A6A55"></i><i style="--h: 40px; --b: #4F5B4A"></i><i style="--h: 30px; --b: #E3A23B"></i><i style="--h: 38px; --b: #6A5E7A"></i>
+                <span class="ph-add"><svg class="ph-i"><use href="#ft-plus" /></svg></span>
+                <svg class="ph-mark-icon"><use href="#ft-bookmark" /></svg>
+                <b class="ph-dot">4</b>
+              </div>
+            </div>
+          </div>
+
+          <div class="kfx-col">
+            <article class="kfx-item" aria-labelledby="kfx-fun" data-reveal style="--i: 1">
+              <div class="kfx-head">
+                <span class="kfx-icon" aria-hidden="true"><svg class="feature-i"><use href="#ft-sparkles" /></svg><span class="kfx-num">3</span></span>
+                <div>
+                  <h4 class="kfx-name" id="kfx-fun">Fun features</h4>
+                  <p class="kfx-note">More engaging and interactive</p>
+                </div>
+              </div>
+              <ul class="kfx-list">
+                <li>Paintings of characters and scenes</li>
+                <li>Voiced lines</li>
+              </ul>
+            </article>
+
+            <article class="kfx-item" aria-labelledby="kfx-saved" data-reveal style="--i: 2">
+              <div class="kfx-head">
+                <span class="kfx-icon" aria-hidden="true"><svg class="feature-i"><use href="#ft-bookmark" /></svg><span class="kfx-num">4</span></span>
+                <div>
+                  <h4 class="kfx-name" id="kfx-saved">Saved books</h4>
+                  <p class="kfx-note">Favorite, read and saved books</p>
+                </div>
+              </div>
+              <ul class="kfx-list">
+                <li>A saving section you can customize</li>
+                <li>Easy to recommend books to friends</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: key insights, three numbered rows -->
+    <section class="featured-project case-section mt-5" id="insights" aria-labelledby="insights-title">
+      <div class="container py-5 px-4 px-lg-5">
+        <div class="insight-heading" data-reveal>
+          <h2 class="section-title" id="insights-title">Key Insights</h2>
+          <h3 class="project-title mb-0">What the survey told me</h3>
+        </div>
+
+        <ol class="insight-list">
+          <li class="insight" data-reveal style="--i: 1">
+            <div class="insight-theme">
+              <p class="insight-kicker">User control</p>
+              <h4 class="insight-title">Customization and personalization</h4>
+            </div>
+            <div class="insight-points">
+              <div class="insight-point">
+                <h5 class="insight-lead">Tailored features</h5>
+                <p class="insight-text">
+                  Readers like shaping their own experience, with personal bookshelves, tags and highlighted
+                  favorite sections. It makes the app feel more relevant and meaningful to them.
+                </p>
+              </div>
+              <div class="insight-point">
+                <h5 class="insight-lead">Dynamic recommendations</h5>
+                <p class="insight-text">
+                  Recommendations based on reading habits and preferences can raise satisfaction and encourage
+                  people to read more.
+                </p>
+              </div>
+            </div>
+          </li>
+
+          <li class="insight" data-reveal style="--i: 1">
+            <div class="insight-theme">
+              <p class="insight-kicker">Content</p>
+              <h4 class="insight-title">Fun and engagement</h4>
+            </div>
+            <div class="insight-points">
+              <div class="insight-point">
+                <h5 class="insight-lead">Interactive elements</h5>
+                <p class="insight-text">
+                  Gamified features, like capturing scenes, character illustrations and soundscapes, make reading
+                  more enjoyable and draw in a wider audience.
+                </p>
+              </div>
+              <div class="insight-point">
+                <h5 class="insight-lead">The future of reading</h5>
+                <p class="insight-text">
+                  Audiobooks and richer visuals can make reading feel more modern and accessible, especially for
+                  younger readers.
+                </p>
+              </div>
+            </div>
+          </li>
+
+          <li class="insight" data-reveal style="--i: 1">
+            <div class="insight-theme">
+              <p class="insight-kicker">User-centric</p>
+              <h4 class="insight-title">User experience optimization</h4>
+            </div>
+            <div class="insight-points">
+              <div class="insight-point">
+                <h5 class="insight-lead">Search and discoverability</h5>
+                <p class="insight-text">
+                  Strong search helps readers find books with ease, widening their options and encouraging them to
+                  explore.
+                </p>
+              </div>
+              <div class="insight-point">
+                <h5 class="insight-lead">Better categorization</h5>
+                <p class="insight-text">
+                  Clearer categories make browsing and discovering new books more intuitive and enjoyable.
+                </p>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Section 8: design goal, one statement on the open page with an orbit behind it -->
+    <section class="goal-section mt-5" id="design-goal" aria-labelledby="goal-title">
+      <span class="goal-orbit" aria-hidden="true"><span class="goal-moon"></span></span>
+      <div class="goal-inner" data-reveal>
+        <h2 class="goal-kicker" id="goal-title">Design Goal</h2>
+        <p class="goal-statement">How can we inspire readers to cultivate a reading habit and enjoy online reading more?</p>
+      </div>
+    </section>
+
+    <!-- Section 9: ideation, three idea cards, each with a small sketch in the app's colors -->
+    <section class="idea-section mt-5" id="ideation" aria-labelledby="ideation-title">
+      <div class="idea-heading" data-reveal>
+        <h2 class="section-title" id="ideation-title">Ideation</h2>
+        <h3 class="project-title mb-0">Three ideas from the insights</h3>
+      </div>
+
+      <div class="idea-grid">
+        <article class="idea" aria-labelledby="idea-1" data-reveal style="--i: 1">
+          <div class="idea-sketch sk-thread" aria-hidden="true">
+            <div class="sk-page">
+              <span class="sk-line"></span>
+              <span class="sk-line sk-mark"></span>
+              <span class="sk-line sk-w70"></span>
+            </div>
+            <div class="sk-comment">
+              <span class="sk-avatar" style="--a: #8A6A55"></span>
+              <span class="sk-bubble"><span class="sk-line"></span><span class="sk-line sk-w60"></span></span>
+            </div>
+            <div class="sk-comment sk-reply">
+              <span class="sk-avatar" style="--a: #5A7484"></span>
+              <span class="sk-bubble"><span class="sk-line sk-w80"></span></span>
+            </div>
+          </div>
+          <div class="idea-body">
+            <p class="idea-num">Idea 01</p>
+            <h3 class="idea-title" id="idea-1">Discussion thread</h3>
+            <p class="idea-text">
+              Readers can share comments and insights on any chapter, or even a single sentence, and reply to each
+              other to start meaningful conversations.
+            </p>
+          </div>
+        </article>
+
+        <article class="idea" aria-labelledby="idea-2" data-reveal style="--i: 2">
+          <div class="idea-sketch sk-votes" aria-hidden="true">
+            <div class="sk-quote">
+              <svg class="sk-qmark" viewBox="0 0 24 24"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" /><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" /></svg>
+              <span class="sk-qlines"><span class="sk-line"></span><span class="sk-line sk-w70"></span></span>
+              <span class="sk-vote is-top"><svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15" /></svg>128</span>
+            </div>
+            <div class="sk-quote">
+              <svg class="sk-qmark" viewBox="0 0 24 24"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" /><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" /></svg>
+              <span class="sk-qlines"><span class="sk-line sk-w80"></span><span class="sk-line sk-w50"></span></span>
+              <span class="sk-vote"><svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15" /></svg>96</span>
+            </div>
+          </div>
+          <div class="idea-body">
+            <p class="idea-num">Idea 02</p>
+            <h3 class="idea-title" id="idea-2">Quote voting</h3>
+            <p class="idea-text">
+              Readers upvote their favorite quotes from a book, so the most impactful ones rise to the top of the app.
+            </p>
+          </div>
+        </article>
+
+        <article class="idea" aria-labelledby="idea-3" data-reveal style="--i: 3">
+          <div class="idea-sketch sk-shelf" aria-hidden="true">
+            <div class="sk-row">
+              <span class="sk-tag">Favorites</span>
+              <span class="sk-books"><i style="--h: 30px; --b: #8A6A55"></i><i style="--h: 36px; --b: #4F5B4A"></i><i style="--h: 26px; --b: #E3A23B"></i><i style="--h: 34px; --b: #6A5E7A"></i></span>
+            </div>
+            <div class="sk-row">
+              <span class="sk-tag">Reading</span>
+              <span class="sk-books"><i style="--h: 34px; --b: #5A7484"></i><i style="--h: 28px; --b: #8C5A4E"></i></span>
+            </div>
+            <div class="sk-row">
+              <span class="sk-tag">Next</span>
+              <span class="sk-books"><i style="--h: 26px; --b: #6A5E7A"></i><i style="--h: 36px; --b: #4F5B4A"></i><i style="--h: 34px; --b: #8A6A55"></i></span>
+            </div>
+          </div>
+          <div class="idea-body">
+            <p class="idea-num">Idea 03</p>
+            <h3 class="idea-title" id="idea-3">Personalized bookshelf</h3>
+            <p class="idea-text">
+              A bookshelf readers can customize to organize their favorites, what they are reading now and what
+              they plan to read next.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 10: wireframes. The discussion-thread flow on a design-canvas card: four screens, blue tap marks. -->
+    <section class="featured-project wf-section mt-5" id="wireframes" aria-labelledby="wf-title">
+      <svg class="sgx-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <symbol id="wf-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+          <symbol id="wf-list" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></symbol>
+          <symbol id="wf-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
+          <symbol id="wf-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+          <symbol id="wf-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
+          <symbol id="wf-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+          <symbol id="wf-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+          <symbol id="wf-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+          <symbol id="wf-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+          <symbol id="wf-back" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+          <symbol id="wf-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+          <symbol id="wf-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+          <symbol id="wf-chev-left" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
+          <symbol id="wf-chev-right" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
+          <symbol id="wf-chev-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+          <symbol id="wf-message" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+          <symbol id="wf-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+          <symbol id="wf-translate" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+          <symbol id="wf-highlight" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></symbol>
+          <symbol id="wf-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></symbol>
+          <symbol id="wf-like" viewBox="0 0 24 24"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></symbol>
+          <symbol id="wf-reply" viewBox="0 0 24 24"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></symbol>
+          <symbol id="wf-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></symbol>
+          <symbol id="wf-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+        </defs>
+      </svg>
+
+      <div class="container py-5 px-4 px-lg-5">
+        <div class="wf-heading" data-reveal>
+          <div>
+            <h2 class="section-title" id="wf-title">Wireframing</h2>
+            <h3 class="project-title mb-0">From your library to a discussion</h3>
+          </div>
+          <p class="wf-legend"><span class="wf-legend-dot" aria-hidden="true"></span>Tap</p>
+        </div>
+
+        <ol class="wf-flow" tabindex="0" aria-label="Wireframes: four screens in order">
+          <!-- 1. Library -->
+          <li class="wf-step" data-reveal style="--i: 1">
+            <div class="wf-phone" role="img" aria-label="Library screen: a search bar, Library and History tabs, and books grouped by year. The reader taps the book Soul.">
+              <div class="wf-screen">
+                <span class="wf-island"></span>
+                <div class="wf-search"><svg class="wf-i"><use href="#wf-search" /></svg>Search</div>
+                <div class="wf-tabs">
+                  <span class="is-on">Library</span><span>History</span>
+                  <span class="wf-tools"><svg class="wf-i"><use href="#wf-list" /></svg><svg class="wf-i is-dim"><use href="#wf-grid" /></svg></span>
+                </div>
+                <p class="wf-group">2024</p>
+                <ul class="wf-books">
+                  <li><span class="wf-cover"></span><span class="wf-meta"><b>Book title</b><small>Author · 231 pages unread</small></span><svg class="wf-i is-dim"><use href="#wf-more" /></svg></li>
+                  <li class="is-tapped"><span class="wf-cover"></span><span class="wf-meta"><b>Soul</b><small>Author · 231 pages unread</small></span><svg class="wf-i is-dim"><use href="#wf-more" /></svg><span class="wf-tap"></span></li>
+                  <li><span class="wf-cover"></span><span class="wf-meta"><b>Book title</b><small>Author · 231 pages unread</small></span><svg class="wf-i is-dim"><use href="#wf-more" /></svg></li>
+                  <li><span class="wf-cover"></span><span class="wf-meta"><b>Book title</b><small>Author · 231 pages unread</small></span><svg class="wf-i is-dim"><use href="#wf-more" /></svg></li>
+                </ul>
+                <p class="wf-group">2023</p>
+                <ul class="wf-books">
+                  <li><span class="wf-cover"></span><span class="wf-meta"><b>Book title</b><small>Author · 231 pages unread</small></span><svg class="wf-i is-dim"><use href="#wf-more" /></svg></li>
+                </ul>
+                <div class="wf-tabbar">
+                  <span><svg class="wf-i"><use href="#wf-compass" /></svg>Explore</span>
+                  <span><svg class="wf-i"><use href="#wf-flame" /></svg>Hot</span>
+                  <span class="is-on"><svg class="wf-i"><use href="#wf-home" /></svg>Home</span>
+                  <span><svg class="wf-i"><use href="#wf-bell" /></svg>Message</span>
+                  <span><svg class="wf-i"><use href="#wf-user" /></svg>Account</span>
+                </div>
+              </div>
+            </div>
+            <svg class="wf-arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h34" /><path d="M29 2l7 6-7 6" /></svg>
+            <p class="wf-num">01</p>
+            <h4 class="wf-name">Library</h4>
+            <p class="wf-cap">Pick up a book where you left off.</p>
+          </li>
+
+          <!-- 2. Reading -->
+          <li class="wf-step" data-reveal style="--i: 2">
+            <div class="wf-phone" role="img" aria-label="Reading screen for Soul: paragraphs of text, a comment marker showing 6 comments at the end of a paragraph, and a page bar at the bottom. The reader taps the marker.">
+              <div class="wf-screen">
+                <span class="wf-island"></span>
+                <div class="wf-bar"><svg class="wf-i"><use href="#wf-back" /></svg><b>Soul</b><svg class="wf-i"><use href="#wf-more" /></svg></div>
+                <div class="wf-text">
+                  <p class="wf-para"><i></i><i></i><i></i><i></i><i class="w70"></i></p>
+                  <p class="wf-para"><i></i><i></i><i></i><span class="wf-row"><i class="w50"></i><span class="wf-marker"><svg class="wf-i"><use href="#wf-message" /></svg>6<span class="wf-tap"></span></span></span></p>
+                  <p class="wf-para"><i></i><i></i><i></i><i class="w80"></i></p>
+                  <p class="wf-para"><i></i><i></i><i class="w60"></i></p>
+                </div>
+                <div class="wf-reader-bar">
+                  <svg class="wf-i"><use href="#wf-book" /></svg>
+                  <span class="wf-pager"><svg class="wf-i"><use href="#wf-chev-left" /></svg>2 / 255<svg class="wf-i"><use href="#wf-chev-right" /></svg></span>
+                  <svg class="wf-i"><use href="#wf-settings" /></svg>
+                </div>
+              </div>
+            </div>
+            <svg class="wf-arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h34" /><path d="M29 2l7 6-7 6" /></svg>
+            <p class="wf-num">02</p>
+            <h4 class="wf-name">Reading</h4>
+            <p class="wf-cap">Markers show where readers are talking.</p>
+          </li>
+
+          <!-- 3. Top comment -->
+          <li class="wf-step" data-reveal style="--i: 3">
+            <div class="wf-phone" role="img" aria-label="The commented sentence is highlighted with a floating toolbar above it for copy, translate, highlight, search and share. A sheet at the bottom shows the top comment and one reply. The reader taps View all 6 replies.">
+              <div class="wf-screen">
+                <span class="wf-island"></span>
+                <div class="wf-bar"><svg class="wf-i"><use href="#wf-back" /></svg><b>Soul</b><svg class="wf-i"><use href="#wf-more" /></svg></div>
+                <div class="wf-text">
+                  <p class="wf-para"><i></i><i></i><i class="w70"></i></p>
+                  <div class="wf-select-wrap">
+                    <div class="wf-toolbar">
+                      <svg class="wf-i"><use href="#wf-copy" /></svg><svg class="wf-i"><use href="#wf-translate" /></svg><svg class="wf-i"><use href="#wf-highlight" /></svg><svg class="wf-i"><use href="#wf-search" /></svg><svg class="wf-i"><use href="#wf-share" /></svg>
+                    </div>
+                    <p class="wf-selected"><span class="wf-handle is-start"></span>She closed the book, but the story stayed with her.<span class="wf-handle is-end"></span></p>
+                  </div>
+                  <p class="wf-para"><i></i><i class="w80"></i></p>
+                </div>
+                <div class="wf-sheet">
+                  <span class="wf-grab"></span>
+                  <p class="wf-sheet-label">Top comment</p>
+                  <div class="wf-comment">
+                    <span class="wf-avatar"></span>
+                    <div class="wf-cbody">
+                      <p class="wf-chead"><b>User 1</b><small>9-26</small><span class="wf-like"><svg class="wf-i"><use href="#wf-like" /></svg>12</span></p>
+                      <i></i><i class="w70"></i>
+                      <div class="wf-nested"><b>User 2</b><i></i><i class="w60"></i></div>
+                      <p class="wf-more-link">View all 6 replies<span class="wf-tap"></span></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <svg class="wf-arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h34" /><path d="M29 2l7 6-7 6" /></svg>
+            <p class="wf-num">03</p>
+            <h4 class="wf-name">Top comment</h4>
+            <p class="wf-cap">See what others said about a sentence.</p>
+          </li>
+
+          <!-- 4. Replies -->
+          <li class="wf-step" data-reveal style="--i: 4">
+            <div class="wf-phone" role="img" aria-label="Replies sheet over the page: six replies, newest first, each with likes and a reply button, and a reply field with a send button pinned at the bottom.">
+              <div class="wf-screen">
+                <span class="wf-island"></span>
+                <div class="wf-bar"><svg class="wf-i"><use href="#wf-back" /></svg><b>Soul</b><svg class="wf-i"><use href="#wf-more" /></svg></div>
+                <div class="wf-text"><p class="wf-para"><i></i><i class="w70"></i></p></div>
+                <span class="wf-dim"></span>
+                <div class="wf-sheet wf-sheet--full">
+                  <span class="wf-grab"></span>
+                  <p class="wf-sheet-title">Replies</p>
+                  <p class="wf-sheet-sub"><span>6 replies</span><span>Newest<svg class="wf-i"><use href="#wf-chev-down" /></svg></span></p>
+                  <ul class="wf-replies">
+                    <li class="wf-comment"><span class="wf-avatar"></span><div class="wf-cbody"><p class="wf-chead"><b>User 1</b><small>9-26</small><span class="wf-like"><svg class="wf-i"><use href="#wf-like" /></svg>12</span><svg class="wf-i is-dim"><use href="#wf-reply" /></svg></p><i></i><i class="w70"></i></div></li>
+                    <li class="wf-comment"><span class="wf-avatar"></span><div class="wf-cbody"><p class="wf-chead"><b>User 2</b><small>9-26</small><span class="wf-like"><svg class="wf-i"><use href="#wf-like" /></svg>8</span><svg class="wf-i is-dim"><use href="#wf-reply" /></svg></p><i></i><i class="w80"></i></div></li>
+                    <li class="wf-comment"><span class="wf-avatar"></span><div class="wf-cbody"><p class="wf-chead"><b>User 3</b><small>9-25</small><span class="wf-like"><svg class="wf-i"><use href="#wf-like" /></svg>5</span><svg class="wf-i is-dim"><use href="#wf-reply" /></svg></p><i></i><i class="w60"></i></div></li>
+                    <li class="wf-comment"><span class="wf-avatar"></span><div class="wf-cbody"><p class="wf-chead"><b>User 4</b><small>9-25</small><span class="wf-like"><svg class="wf-i"><use href="#wf-like" /></svg>3</span><svg class="wf-i is-dim"><use href="#wf-reply" /></svg></p><i class="w80"></i></div></li>
+                  </ul>
+                  <div class="wf-input"><span>Tell them what you think</span><svg class="wf-i is-dim"><use href="#wf-smile" /></svg><span class="wf-send"><svg class="wf-i"><use href="#wf-send" /></svg></span></div>
+                </div>
+              </div>
+            </div>
+            <p class="wf-num">04</p>
+            <h4 class="wf-name">Replies</h4>
+            <p class="wf-cap">Open the thread and add your own thoughts.</p>
+          </li>
+        </ol>
+        <p class="wf-swipe" aria-hidden="true">Swipe to follow the flow →</p>
+
+        <div class="wf-notes" data-reveal>
+          <h4 class="wf-notes-title">What I improved</h4>
+          <ul class="wf-notes-list">
+            <li><strong>One frame for every screen.</strong> The same status bar, header and margins, so the four screens read as one app.</li>
+            <li><strong>Bigger targets.</strong> Tiny footnote numbers became comment markers with a count, easy to spot and to tap.</li>
+            <li><strong>Tools where you need them.</strong> Selection tools float right above the sentence, and the top comment rises in a sheet you can drag up.</li>
+            <li><strong>A real conversation.</strong> Replies open over the page, with likes and a reply button on each, and a reply field that stays in place.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 11: user testing on the discussion flow.
+         Sample results written for the case study draft: replace them with your real session notes. -->
+    <section class="featured-project ut-section mt-5" id="user-testing" aria-labelledby="ut-title">
+      <div class="container py-5 px-4 px-lg-5">
+        <div class="ut-top" data-reveal>
+          <div>
+            <h2 class="section-title" id="ut-title">User Testing</h2>
+            <h3 class="project-title mb-0">Five readers try the discussion flow</h3>
+          </div>
+          <p class="ut-intro">
+            I invited five people from my survey back to try the discussion wireframes: two who read fewer than six
+            books a year and three who read more. Each session was one on one, and they thought aloud as they went.
+          </p>
+        </div>
+
+        <dl class="ut-stats" data-reveal style="--i: 1">
+          <div><dt>Participants</dt><dd>5</dd></div>
+          <div><dt>Reader groups</dt><dd>2</dd></div>
+          <div><dt>Tasks</dt><dd>3</dd></div>
+          <div><dt>Minutes each</dt><dd>20</dd></div>
+        </dl>
+
+        <div class="ut-body">
+          <div class="ut-results" data-reveal style="--i: 1">
+            <h4 class="ut-label">Task results</h4>
+            <table class="ut-table">
+              <caption class="visually-hidden">Task results for five participants. Under 6 and over 6 mean books read a year.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Task</th>
+                  <th scope="col">P1<span>&lt;6</span></th>
+                  <th scope="col">P2<span>&lt;6</span></th>
+                  <th scope="col">P3<span>&gt;6</span></th>
+                  <th scope="col">P4<span>&gt;6</span></th>
+                  <th scope="col">P5<span>&gt;6</span></th>
+                  <th scope="col">Alone</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Find what others said about a sentence</th>
+                  <td><span class="ut-dot is-help"></span><span class="visually-hidden">With a hint</span></td>
+                  <td><span class="ut-dot is-done"></span><span class="visually-hidden">On their own</span></td>
+                  <td><span class="ut-dot is-help"></span><span class="visually-hidden">With a hint</span></td>
+                  <td><span class="ut-dot is-done"></span><span class="visually-hidden">On their own</span></td>
+                  <td><span class="ut-dot is-done"></span><span class="visually-hidden">On their own</span></td>
+                  <td class="ut-score">3/5</td>
+                </tr>
+                <tr>
+                  <th scope="row">Read every reply to a comment</th>
+                  <td><span class="ut-dot is-done"></span><span class="visually-hidden">On their own</span></td>
+                  <td><span class="ut-dot is-done"></span><span class="visually-hidden">On their own</span></td>
+                  <td><span class="ut-dot is-done"></span><span class="visually-hidden">On their own</span></td>
+                  <td><span class="ut-dot is-done"></span><span class="visually-hidden">On their own</span></td>
+                  <td><span class="ut-dot is-done"></span><span class="visually-hidden">On their own</span></td>
+                  <td class="ut-score">5/5</td>
+                </tr>
+                <tr>
+                  <th scope="row">Reply to a comment</th>
+                  <td><span class="ut-dot is-done"></span><span class="visually-hidden">On their own</span></td>
+                  <td><span class="ut-dot is-help"></span><span class="visually-hidden">With a hint</span></td>
+                  <td><span class="ut-dot is-done"></span><span class="visually-hidden">On their own</span></td>
+                  <td><span class="ut-dot is-done"></span><span class="visually-hidden">On their own</span></td>
+                  <td><span class="ut-dot is-done"></span><span class="visually-hidden">On their own</span></td>
+                  <td class="ut-score">4/5</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="ut-key" aria-hidden="true">
+              <span><span class="ut-dot is-done"></span>On their own</span>
+              <span><span class="ut-dot is-help"></span>With a hint</span>
+              <span>&lt;6 / &gt;6 books a year</span>
+            </p>
+          </div>
+
+          <div class="ut-findings" data-reveal style="--i: 2">
+            <h4 class="ut-label">What I changed</h4>
+            <ol class="ut-list">
+              <li class="ut-item">
+                <div class="ut-saw">
+                  <p class="ut-tag">Observed</p>
+                  <p class="ut-text">Two people scrolled past the comment marker. It looked like part of the page, not something to tap.</p>
+                </div>
+                <svg class="ut-arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h34" /><path d="M29 2l7 6-7 6" /></svg>
+                <div class="ut-fix">
+                  <p class="ut-tag">Changed</p>
+                  <p class="ut-text">Commented sentences now get a soft underline, the marker sits in the margin with its count, and first-time readers see a one-time tip.</p>
+                </div>
+              </li>
+              <li class="ut-item">
+                <div class="ut-saw">
+                  <p class="ut-tag">Observed</p>
+                  <p class="ut-text">In the replies sheet, people lost sight of the sentence they were discussing, and one was not sure who a reply would go to.</p>
+                </div>
+                <svg class="ut-arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h34" /><path d="M29 2l7 6-7 6" /></svg>
+                <div class="ut-fix">
+                  <p class="ut-tag">Changed</p>
+                  <p class="ut-text">The sentence now stays pinned at the top of the sheet, and the reply field shows who you are replying to.</p>
+                </div>
+              </li>
+              <li class="ut-item">
+                <div class="ut-saw">
+                  <p class="ut-tag">Observed</p>
+                  <p class="ut-text">The three frequent readers worried that comments on later pages would spoil the story.</p>
+                </div>
+                <svg class="ut-arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h34" /><path d="M29 2l7 6-7 6" /></svg>
+                <div class="ut-fix">
+                  <p class="ut-tag">Changed</p>
+                  <p class="ut-text">Comments past your current page stay hidden behind a spoiler tag until you get there.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Style guide: colors, typeface and icons. It sits right before Final Design: the system, then the screens built with it. -->
+    <section class="featured-project sgx mt-5" id="style-guide" aria-labelledby="sgx-title">
+      <svg class="sgx-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <symbol id="sgx-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
+          <symbol id="sgx-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+          <symbol id="sgx-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+          <symbol id="sgx-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+          <symbol id="sgx-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+          <symbol id="sgx-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+          <symbol id="sgx-bookmark" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+          <symbol id="sgx-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+          <symbol id="sgx-message-circle" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+          <symbol id="sgx-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></symbol>
+          <symbol id="sgx-headphones" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></symbol>
+          <symbol id="sgx-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+        </defs>
+      </svg>
+
+      <div class="container py-5 px-4 px-lg-5">
+        <div class="section-heading" data-reveal>
+          <h2 class="section-title" id="sgx-title">Style Guide</h2>
+          <h3 class="project-title mb-0">Colors, type and icons</h3>
+        </div>
+
+        <div class="sgx-inner">
+
+        <div class="sgx-row sgx-row--top" data-reveal style="--i: 1">
+          <!-- Color primitives: three groups, like swatch cards -->
+          <section class="sgx-block sgx-primitives" aria-labelledby="sgx-h-colors">
+            <h3 class="sgx-label" id="sgx-h-colors">Color primitives</h3>
+            <div class="sgx-columns">
+              <ul class="sgx-col sgx-col--paper" aria-label="Text and lines">
+                <li class="sgx-chip is-dark" style="--c: #242424"><span class="sgx-chip-name">Ink</span><span class="sgx-chip-hex">#242424</span></li>
+                <li class="sgx-chip is-dark" style="--c: #6B6B6B"><span class="sgx-chip-name">Muted</span><span class="sgx-chip-hex">#6B6B6B</span></li>
+                <li class="sgx-chip" style="--c: #E2E0D9"><span class="sgx-chip-name">Line</span><span class="sgx-chip-hex">#E2E0D9</span></li>
+              </ul>
+              <ul class="sgx-col sgx-col--night" aria-label="Surfaces">
+                <li class="sgx-chip" style="--c: #FAFAFA"><span class="sgx-chip-name">Surface</span><span class="sgx-chip-hex">#FAFAFA</span></li>
+                <li class="sgx-chip" style="--c: #EEEDE7"><span class="sgx-chip-name">Background</span><span class="sgx-chip-hex">#EEEDE7</span></li>
+                <li class="sgx-chip" style="--c: #F2F1EC"><span class="sgx-chip-name">Sunken</span><span class="sgx-chip-hex">#F2F1EC</span></li>
+              </ul>
+              <ul class="sgx-col" aria-label="Accent">
+                <li class="sgx-chip" style="--c: #E3A23B"><span class="sgx-chip-name">Amber</span><span class="sgx-chip-hex">#E3A23B</span></li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- Where each color goes, on the app's own paper -->
+          <section class="sgx-block sgx-panel sgx-use" aria-labelledby="sgx-h-use">
+            <h3 class="sgx-label" id="sgx-h-use">Color use</h3>
+            <ul class="sgx-uses">
+              <li><span class="sgx-dot" style="--c: #EEEDE7"></span><span class="sgx-use-name">Background</span><span class="sgx-use-token">Background</span></li>
+              <li><span class="sgx-dot" style="--c: #FAFAFA"></span><span class="sgx-use-name">Cards and tab bar</span><span class="sgx-use-token">Surface</span></li>
+              <li><span class="sgx-dot" style="--c: #242424"></span><span class="sgx-use-name">Text and primary buttons</span><span class="sgx-use-token">Ink</span></li>
+              <li><span class="sgx-dot" style="--c: #6B6B6B"></span><span class="sgx-use-name">Secondary text</span><span class="sgx-use-token">Muted, 4.5:1 on Background</span></li>
+              <li><span class="sgx-dot" style="--c: #E3A23B"></span><span class="sgx-use-name">Ratings and highlights</span><span class="sgx-use-token">Amber</span></li>
+              <li><span class="sgx-dot" style="--c: #E2E0D9"></span><span class="sgx-use-name">Dividers and outlines</span><span class="sgx-use-token">Line</span></li>
+            </ul>
+          </section>
+
+          <!-- The one typeface -->
+          <section class="sgx-block sgx-face" aria-labelledby="sgx-h-face">
+            <h3 class="sgx-label" id="sgx-h-face">Typeface</h3>
+            <div class="sgx-face-head">
+              <p class="sgx-face-aa" aria-hidden="true">Aa</p>
+              <p class="sgx-face-name">Nunito Sans<span class="sgx-face-note">One family for the whole app</span></p>
+            </div>
+            <p class="sgx-sub">Weights</p>
+            <ul class="sgx-rows">
+              <li><span class="sgx-weight" style="font-weight: 400">Regular</span><span class="sgx-num">400</span><span class="sgx-meta">Body, footnote, caption</span></li>
+              <li><span class="sgx-weight" style="font-weight: 600">SemiBold</span><span class="sgx-num">600</span><span class="sgx-meta">Headline, buttons, tabs</span></li>
+              <li><span class="sgx-weight" style="font-weight: 700">Bold</span><span class="sgx-num">700</span><span class="sgx-meta">Titles</span></li>
+            </ul>
+            <p class="sgx-glyphs" aria-hidden="true">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />abcdefghijklmnopqrstuvwxyz<br />0123456789 &amp;?!</p>
+          </section>
+        </div>
+
+        <!-- Icons: the tab bar as it ships, the common actions, and the three sizes -->
+        <section class="sgx-block sgx-icons" aria-labelledby="sgx-h-icons" data-reveal style="--i: 1">
+          <h3 class="sgx-label" id="sgx-h-icons">Icons</h3>
+          <div class="sgx-icon-cols">
+            <div class="sgx-icon-tabbar">
+              <p class="sgx-sub">Tab bar · active Ink, inactive Muted</p>
+              <ul class="sgx-panel sgx-tabbar">
+                <li class="is-active"><svg class="sgx-i"><use href="#sgx-compass" /></svg><span>Explore</span></li>
+                <li><svg class="sgx-i"><use href="#sgx-book" /></svg><span>My Library</span></li>
+                <li><svg class="sgx-i"><use href="#sgx-users" /></svg><span>Group Circle</span></li>
+                <li><svg class="sgx-i"><use href="#sgx-user" /></svg><span>Account</span></li>
+              </ul>
+            </div>
+            <div class="sgx-icon-actions">
+              <p class="sgx-sub">Actions</p>
+              <ul class="sgx-glyph-grid">
+                <li><svg class="sgx-i"><use href="#sgx-search" /></svg><span>Search</span></li>
+                <li><svg class="sgx-i"><use href="#sgx-heart" /></svg><span>Subscribe</span></li>
+                <li><svg class="sgx-i"><use href="#sgx-bookmark" /></svg><span>Save</span></li>
+                <li class="is-amber"><svg class="sgx-i"><use href="#sgx-star" /></svg><span>Rating</span></li>
+                <li><svg class="sgx-i"><use href="#sgx-message-circle" /></svg><span>Discuss</span></li>
+                <li><svg class="sgx-i"><use href="#sgx-share" /></svg><span>Share</span></li>
+                <li><svg class="sgx-i"><use href="#sgx-headphones" /></svg><span>Listen</span></li>
+                <li><svg class="sgx-i"><use href="#sgx-bell" /></svg><span>Alerts</span></li>
+              </ul>
+            </div>
+            <div class="sgx-icon-spec">
+              <p class="sgx-sub">Sizes</p>
+              <ul class="sgx-rows sgx-sizes">
+                <li><span class="sgx-size-box"><svg class="sgx-i"><use href="#sgx-bookmark" /></svg></span><span class="sgx-num">24px</span><span class="sgx-meta">Tab bar and headers</span></li>
+                <li><span class="sgx-size-box"><svg class="sgx-i sgx-i20"><use href="#sgx-bookmark" /></svg></span><span class="sgx-num">20px</span><span class="sgx-meta">List actions</span></li>
+                <li><span class="sgx-size-box"><svg class="sgx-i sgx-i16"><use href="#sgx-bookmark" /></svg></span><span class="sgx-num">16px</span><span class="sgx-meta">Inside buttons</span></li>
+                <li><span class="sgx-size-box sgx-stroke" aria-hidden="true"></span><span class="sgx-num">1.75</span><span class="sgx-meta">Stroke, round caps and joins</span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 12: final design. Six rows captured from the interactive prototype: the four tabs, inside a book, My Library, Group Circle, Account and the new voice feature. -->
+    <section class="featured-project fd-section mt-5" id="final-design" aria-labelledby="fd-title">
+      <div class="container py-5 px-4 px-lg-5">
+        <div class="section-heading" data-reveal>
+          <h2 class="section-title" id="fd-title">Final Design</h2>
+          <h3 class="project-title mb-0">From discovering a book to sharing it</h3>
+        </div>
+
+        <div class="fd-row fd-row-tabs">
+          <p class="fd-row-label" data-reveal>The four tabs</p>
+          <ol class="fd-flow" tabindex="0" aria-label="Final design, the four tabs" start="1">
+            <li class="fd-step" data-reveal style="--i: 1">
+              <div class="fd-phone">
+                <div class="fd-screen">
+                  <img src="images/final/explore.webp" alt="Explore screen: categories, a featured book, writers and trending books." width="600" height="1298" loading="lazy" decoding="async" />
+                  <span class="fd-tap" style="--x: 38%; --y: 93.1%" aria-hidden="true"></span>
+                </div>
+                <svg class="fd-arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h34" /><path d="M29 2l7 6-7 6" /></svg>
+              </div>
+              <div class="fd-text">
+                <p class="wf-num">01</p>
+                <h4 class="wf-name">Explore</h4>
+                <p class="wf-cap">Find books by category, writer or what is trending.</p>
+              </div>
+            </li>
+
+            <li class="fd-step" data-reveal style="--i: 2">
+              <div class="fd-phone">
+                <div class="fd-screen">
+                  <img src="images/final/library.webp" alt="My Library with its two default categories, History and Saved Books: saved books with author, genre and pages left." width="600" height="1298" loading="lazy" decoding="async" />
+                  <span class="fd-tap" style="--x: 62%; --y: 93.1%" aria-hidden="true"></span>
+                </div>
+                <svg class="fd-arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h34" /><path d="M29 2l7 6-7 6" /></svg>
+              </div>
+              <div class="fd-text">
+                <p class="wf-num">02</p>
+                <h4 class="wf-name">My Library</h4>
+                <p class="wf-cap">Saved books wait on shelves you organize.</p>
+              </div>
+            </li>
+
+            <li class="fd-step" data-reveal style="--i: 3">
+              <div class="fd-phone">
+                <div class="fd-screen">
+                  <img src="images/final/circle.webp" alt="Group Circle: posts from authors and readers, with comments, shares and likes. The Mentioned tab shows a red badge with 3." width="600" height="1298" loading="lazy" decoding="async" />
+                  <span class="fd-tap" style="--x: 86%; --y: 93.1%" aria-hidden="true"></span>
+                </div>
+                <svg class="fd-arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h34" /><path d="M29 2l7 6-7 6" /></svg>
+              </div>
+              <div class="fd-text">
+                <p class="wf-num">03</p>
+                <h4 class="wf-name">Group Circle</h4>
+                <p class="wf-cap">Talk about books with readers and writers.</p>
+              </div>
+            </li>
+
+            <li class="fd-step" data-reveal style="--i: 4">
+              <div class="fd-phone">
+                <div class="fd-screen">
+                  <img src="images/final/account.webp" alt="Account: favorites, history, notifications and subscription, with links to purchased books, audiobooks, my voices, becoming a writer, friends, challenges, downloads and notes." width="600" height="1298" loading="lazy" decoding="async" />
+                </div>
+              </div>
+              <div class="fd-text">
+                <p class="wf-num">04</p>
+                <h4 class="wf-name">Account</h4>
+                <p class="wf-cap">Favorites, challenges and audiobooks in one place.</p>
+              </div>
+            </li>
+
+          </ol>
+          <p class="wf-swipe" aria-hidden="true">Swipe to follow the flow →</p>
+        </div>
+
+        <div class="fd-row fd-row-book">
+          <p class="fd-row-label" data-reveal>Inside a book</p>
+          <ol class="fd-flow" tabindex="0" aria-label="Final design, inside a book" start="5">
+            <li class="fd-step" data-reveal style="--i: 1">
+              <div class="fd-phone">
+                <div class="fd-screen">
+                  <img src="images/final/details.webp" alt="Book details for Whispers of the Forgotten Forest: cover, author with a Subscribe button, rating, readers and pages, description, and a Start reading button." width="600" height="1298" loading="lazy" decoding="async" />
+                  <span class="fd-tap" style="--x: 77.4%; --y: 93.4%" aria-hidden="true"></span>
+                </div>
+                <svg class="fd-arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h34" /><path d="M29 2l7 6-7 6" /></svg>
+              </div>
+              <div class="fd-text">
+                <p class="wf-num">05</p>
+                <h4 class="wf-name">Book details</h4>
+                <p class="wf-cap">Check the rating and reviews, then start reading.</p>
+              </div>
+            </li>
+
+            <li class="fd-step" data-reveal style="--i: 2">
+              <div class="fd-phone">
+                <div class="fd-screen">
+                  <img src="images/final/reader.webp" alt="Reading screen: chapter 3, The Lantern Path. One passage is highlighted in amber, a line readers discussed is underlined with a count of 12 in the margin, a selected sentence shows a toolbar for highlight, comment, copy, translate and share, and the bottom shows page 48 of 320 and 15 percent." width="600" height="1298" loading="lazy" decoding="async" />
+                  <span class="fd-tap" style="--x: 8.2%; --y: 9%" aria-hidden="true"></span>
+                </div>
+                <svg class="fd-arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h34" /><path d="M29 2l7 6-7 6" /></svg>
+              </div>
+              <div class="fd-text">
+                <p class="wf-num">06</p>
+                <h4 class="wf-name">Reading</h4>
+                <p class="wf-cap">Just the chapter. Highlight a line, or see where readers are talking.</p>
+              </div>
+            </li>
+
+            <li class="fd-step" data-reveal style="--i: 3">
+              <div class="fd-phone">
+                <div class="fd-screen">
+                  <img src="images/final/saved.webp" alt="Book details after tapping Save: the button now reads Saved with a filled bookmark, and a bar says Saved to My Library with a View saved button." width="600" height="1298" loading="lazy" decoding="async" />
+                  <span class="fd-tap" style="--x: 10.3%; --y: 44.5%" aria-hidden="true"></span>
+                </div>
+                <svg class="fd-arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h34" /><path d="M29 2l7 6-7 6" /></svg>
+              </div>
+              <div class="fd-text">
+                <p class="wf-num">07</p>
+                <h4 class="wf-name">Saved</h4>
+                <p class="wf-cap">Save turns into Saved, with a shortcut to your saved books.</p>
+              </div>
+            </li>
+
+            <li class="fd-step" data-reveal style="--i: 4">
+              <div class="fd-phone">
+                <div class="fd-screen">
+                  <img src="images/final/author.webp" alt="Author page for Elara Brooks: joined March 2021, 4 books, 5.6k subscribers and a 4.6 rating, then two of her books with covers and short descriptions, then reader discussion." width="600" height="1298" loading="lazy" decoding="async" />
+                </div>
+              </div>
+              <div class="fd-text">
+                <p class="wf-num">08</p>
+                <h4 class="wf-name">Author</h4>
+                <p class="wf-cap">Who they are, what they wrote and what readers say.</p>
+              </div>
+            </li>
+
+          </ol>
+        </div>
+
+        <div class="fd-row fd-row-library">
+          <p class="fd-row-label" data-reveal>My Library</p>
+          <ol class="fd-flow" tabindex="0" aria-label="Final design, my library" start="9">
+            <li class="fd-step" data-reveal style="--i: 1">
+              <div class="fd-phone">
+                <div class="fd-screen">
+                  <img src="images/final/newcat.webp" alt="My Library with a New category dialog over it: a name field reading Cozy reads, 10 of 24 characters, with Cancel and Create buttons." width="600" height="1298" loading="lazy" decoding="async" />
+                  <span class="fd-tap" style="--x: 68.8%; --y: 59.3%" aria-hidden="true"></span>
+                </div>
+                <svg class="fd-arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h34" /><path d="M29 2l7 6-7 6" /></svg>
+              </div>
+              <div class="fd-text">
+                <p class="wf-num">09</p>
+                <h4 class="wf-name">New category</h4>
+                <p class="wf-cap">Add your own shelf next to History and Saved Books.</p>
+              </div>
+            </li>
+
+            <li class="fd-step" data-reveal style="--i: 2">
+              <div class="fd-phone">
+                <div class="fd-screen">
+                  <img src="images/final/history.webp" alt="History category: books grouped into This week and Earlier, each with how far it was read, when it was last read and pages read, and a large Save button. Saved books show a filled button." width="600" height="1298" loading="lazy" decoding="async" />
+                  <span class="fd-tap" style="--x: 65.1%; --y: 17.3%" aria-hidden="true"></span>
+                </div>
+                <svg class="fd-arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h34" /><path d="M29 2l7 6-7 6" /></svg>
+              </div>
+              <div class="fd-text">
+                <p class="wf-num">10</p>
+                <h4 class="wf-name">History</h4>
+                <p class="wf-cap">When you read each book, how far you got, and a one-tap Save.</p>
+              </div>
+            </li>
+
+            <li class="fd-step" data-reveal style="--i: 3">
+              <div class="fd-phone">
+                <div class="fd-screen">
+                  <img src="images/final/grid.webp" alt="History in grid view: six covers in three columns, each with its title and a reading progress bar. Saved books carry a bookmark badge." width="600" height="1298" loading="lazy" decoding="async" />
+                  <span class="fd-tap" style="--x: 87.7%; --y: 17.3%" aria-hidden="true"></span>
+                </div>
+                <svg class="fd-arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h34" /><path d="M29 2l7 6-7 6" /></svg>
+              </div>
+              <div class="fd-text">
+                <p class="wf-num">11</p>
+                <h4 class="wf-name">Grid view</h4>
+                <p class="wf-cap">Switch to covers when you would rather browse.</p>
+              </div>
+            </li>
+
+            <li class="fd-step" data-reveal style="--i: 4">
+              <div class="fd-phone">
+                <div class="fd-screen">
+                  <img src="images/final/edit.webp" alt="Edit mode: two books selected with check marks, Select all and Done at the top, a bottom bar with Move to, Finished, Download and Delete, and a Move to menu listing Saved Books, Cozy reads and New category." width="600" height="1298" loading="lazy" decoding="async" />
+                </div>
+              </div>
+              <div class="fd-text">
+                <p class="wf-num">12</p>
+                <h4 class="wf-name">Edit mode</h4>
+                <p class="wf-cap">Select books to move, mark finished, download or delete.</p>
+              </div>
+            </li>
+
+          </ol>
+        </div>
+
+        <div class="fd-row fd-row-circle">
+          <p class="fd-row-label" data-reveal>Group Circle</p>
+          <ol class="fd-flow" tabindex="0" aria-label="Final design, group circle" start="13">
+            <li class="fd-step" data-reveal style="--i: 1">
+              <div class="fd-phone">
+                <div class="fd-screen">
+                  <img src="images/final/thread.webp" alt="Discussion thread for Elara Brooks’ post: the post with 5 comments and 128 likes, then every comment with Reply and like buttons, and the author’s answer nested under Jordan’s comment with an Author tag. A comment field sits at the bottom." width="600" height="1298" loading="lazy" decoding="async" />
+                  <span class="fd-tap" style="--x: 24.9%; --y: 59%" aria-hidden="true"></span>
+                </div>
+                <svg class="fd-arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h34" /><path d="M29 2l7 6-7 6" /></svg>
+              </div>
+              <div class="fd-text">
+                <p class="wf-num">13</p>
+                <h4 class="wf-name">Thread</h4>
+                <p class="wf-cap">Every comment in one place, with replies nested and the author marked.</p>
+              </div>
+            </li>
+
+            <li class="fd-step" data-reveal style="--i: 2">
+              <div class="fd-phone">
+                <div class="fd-screen">
+                  <img src="images/final/reply.webp" alt="Replying to Jordan: his comment is highlighted, the field at the bottom says Replying to Jordan with a close button, and the message reads @Jordan Same! The moss scene got me too, next to an active Send button." width="600" height="1298" loading="lazy" decoding="async" />
+                  <span class="fd-tap" style="--x: 89.7%; --y: 93.6%" aria-hidden="true"></span>
+                </div>
+                <svg class="fd-arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h34" /><path d="M29 2l7 6-7 6" /></svg>
+              </div>
+              <div class="fd-text">
+                <p class="wf-num">14</p>
+                <h4 class="wf-name">Reply</h4>
+                <p class="wf-cap">Reply to anyone. The field shows who you are replying to.</p>
+              </div>
+            </li>
+
+            <li class="fd-step" data-reveal style="--i: 3">
+              <div class="fd-phone">
+                <div class="fd-screen">
+                  <img src="images/final/compose.webp" alt="New post: Jessica Lee posting to Moments about chapter 3, with Whispers of the Forgotten Forest tagged, Contains spoilers switched on, tools to tag a book, add a photo or mention someone, and 129 of 500 characters used." width="600" height="1298" loading="lazy" decoding="async" />
+                  <span class="fd-tap" style="--x: 86.4%; --y: 9%" aria-hidden="true"></span>
+                </div>
+                <svg class="fd-arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h34" /><path d="M29 2l7 6-7 6" /></svg>
+              </div>
+              <div class="fd-text">
+                <p class="wf-num">15</p>
+                <h4 class="wf-name">New post</h4>
+                <p class="wf-cap">Start a discussion, tag the book and flag spoilers.</p>
+              </div>
+            </li>
+
+            <li class="fd-step" data-reveal style="--i: 4">
+              <div class="fd-phone">
+                <div class="fd-screen">
+                  <img src="images/final/mentions.webp" alt="Mentioned tab with a red badge showing 3: three new replies and mentions marked with amber dots, from Jordan Price, Mira K. and Elara Brooks, then two earlier ones." width="600" height="1298" loading="lazy" decoding="async" />
+                </div>
+              </div>
+              <div class="fd-text">
+                <p class="wf-num">16</p>
+                <h4 class="wf-name">Mentioned</h4>
+                <p class="wf-cap">A small count shows new replies and mentions, so none get missed.</p>
+              </div>
+            </li>
+
+          </ol>
+        </div>
+
+        <div class="fd-row fd-row-account">
+          <p class="fd-row-label" data-reveal>Account</p>
+          <ol class="fd-flow" tabindex="0" aria-label="Final design, account" start="17">
+            <li class="fd-step" data-reveal style="--i: 1">
+              <div class="fd-phone">
+                <div class="fd-screen">
+                  <img src="images/final/signin.webp" alt="Sign in: a book mark, Welcome back, email and password fields with a show button, Forgot password, a Sign in button, and under New here? a Create an account button." width="600" height="1298" loading="lazy" decoding="async" />
+                  <span class="fd-tap" style="--x: 50%; --y: 74.3%" aria-hidden="true"></span>
+                </div>
+                <svg class="fd-arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h34" /><path d="M29 2l7 6-7 6" /></svg>
+              </div>
+              <div class="fd-text">
+                <p class="wf-num">17</p>
+                <h4 class="wf-name">Sign in</h4>
+                <p class="wf-cap">Welcome back, with a clear way to create an account.</p>
+              </div>
+            </li>
+
+            <li class="fd-step" data-reveal style="--i: 2">
+              <div class="fd-phone">
+                <div class="fd-screen">
+                  <img src="images/final/register.webp" alt="Create your account: name, email and password filled in with a strength meter reading Good, genres you love with Fantasy and History picked, and a Create account button." width="600" height="1298" loading="lazy" decoding="async" />
+                  <span class="fd-tap" style="--x: 50%; --y: 74.9%" aria-hidden="true"></span>
+                </div>
+                <svg class="fd-arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h34" /><path d="M29 2l7 6-7 6" /></svg>
+              </div>
+              <div class="fd-text">
+                <p class="wf-num">18</p>
+                <h4 class="wf-name">Create account</h4>
+                <p class="wf-cap">Three fields and your favorite genres, so Explore starts with you.</p>
+              </div>
+            </li>
+
+            <li class="fd-step" data-reveal style="--i: 3">
+              <div class="fd-phone">
+                <div class="fd-screen">
+                  <img src="images/final/writer.webp" alt="Become a writer: three perks, publish chapters, build a following and earn from reads, then pen name, a short bio, what you write, an uploaded sample chapter, the guidelines checkbox and Submit application." width="600" height="1298" loading="lazy" decoding="async" />
+                  <span class="fd-tap" style="--x: 50%; --y: 88.4%" aria-hidden="true"></span>
+                </div>
+                <svg class="fd-arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h34" /><path d="M29 2l7 6-7 6" /></svg>
+              </div>
+              <div class="fd-text">
+                <p class="wf-num">19</p>
+                <h4 class="wf-name">Become a writer</h4>
+                <p class="wf-cap">Apply with a pen name, a short bio and a sample chapter.</p>
+              </div>
+            </li>
+
+            <li class="fd-step" data-reveal style="--i: 4">
+              <div class="fd-phone">
+                <div class="fd-screen">
+                  <img src="images/final/friends.webp" alt="Friends: a search field, friends with what they are reading and a message button, a menu open on Mira with Send a message, Recommend a book, See their posts and Remove friend, books friends recommend, and a friend’s Group Circle post." width="600" height="1298" loading="lazy" decoding="async" />
+                </div>
+              </div>
+              <div class="fd-text">
+                <p class="wf-num">20</p>
+                <h4 class="wf-name">Friends</h4>
+                <p class="wf-cap">See what friends read and post. Message, recommend or remove.</p>
+              </div>
+            </li>
+
+          </ol>
+        </div>
+
+        <div class="fd-row fd-row-voice">
+          <p class="fd-row-label" data-reveal>New feature: voice the dialogue</p>
+          <ol class="fd-flow" tabindex="0" aria-label="Final design, voice the dialogue" start="21">
+            <li class="fd-step" data-reveal style="--i: 1">
+              <div class="fd-phone">
+                <div class="fd-screen">
+                  <img src="images/final/dialogue.webp" alt="A page with dialogue: lines that have voices carry an amber dotted underline and a mic count in the margin. Tapping I was only looking for moss opens a popup with the most listened voice, Mira K. at 1.2k plays, your own voice marked Awaiting author, a note that Elara Brooks reviews every voice, and Record a new take and See all buttons." width="600" height="1298" loading="lazy" decoding="async" />
+                  <span class="fd-tap" style="--x: 38.4%; --y: 74.2%" aria-hidden="true"></span>
+                </div>
+                <svg class="fd-arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h34" /><path d="M29 2l7 6-7 6" /></svg>
+              </div>
+              <div class="fd-text">
+                <p class="wf-num">21</p>
+                <h4 class="wf-name">Dialogue</h4>
+                <p class="wf-cap">Lines with voices are marked. Tap one to listen, or record your own.</p>
+              </div>
+            </li>
+
+            <li class="fd-step" data-reveal style="--i: 2">
+              <div class="fd-phone">
+                <div class="fd-screen">
+                  <img src="images/final/record.webp" alt="Record this line: a window over the page with the line, a large red mic button while recording, a timer at 0:04 of 0:15, a live waveform, and Cancel and Done buttons." width="600" height="1298" loading="lazy" decoding="async" />
+                  <span class="fd-tap" style="--x: 68.8%; --y: 70.9%" aria-hidden="true"></span>
+                </div>
+                <svg class="fd-arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h34" /><path d="M29 2l7 6-7 6" /></svg>
+              </div>
+              <div class="fd-text">
+                <p class="wf-num">22</p>
+                <h4 class="wf-name">Record</h4>
+                <p class="wf-cap">A small window with a big mic. The author approves every voice.</p>
+              </div>
+            </li>
+
+            <li class="fd-step" data-reveal style="--i: 3">
+              <div class="fd-phone">
+                <div class="fd-screen">
+                  <img src="images/final/line.webp" alt="Dialogue line page: language tabs for English, Español, 中文 and Français, the line with Record your voice and Read in context, your voice pinned at the top marked Awaiting author with a Manage button, the top voices ranked by plays with likes, and comments below with a comment field." width="600" height="1298" loading="lazy" decoding="async" />
+                  <span class="fd-tap" style="--x: 84.7%; --y: 52.1%" aria-hidden="true"></span>
+                </div>
+                <svg class="fd-arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h34" /><path d="M29 2l7 6-7 6" /></svg>
+              </div>
+              <div class="fd-text">
+                <p class="wf-num">23</p>
+                <h4 class="wf-name">Line details</h4>
+                <p class="wf-cap">Every voice for the line, in each language, with comments.</p>
+              </div>
+            </li>
+
+            <li class="fd-step" data-reveal style="--i: 4">
+              <div class="fd-phone">
+                <div class="fd-screen">
+                  <img src="images/final/voices.webp" alt="My voices: 6 voices, 3,184 plays and $38.20 earned, the next payout, filters for All, Live and In review, and each recording with its line, book and character, status of Live, Awaiting author or Not approved, and plays and earnings." width="600" height="1298" loading="lazy" decoding="async" />
+                </div>
+              </div>
+              <div class="fd-text">
+                <p class="wf-num">24</p>
+                <h4 class="wf-name">My voices</h4>
+                <p class="wf-cap">Your recordings with their status, plays and earnings.</p>
+              </div>
+            </li>
+
+          </ol>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Closing: thanks for reading, and where to go next -->
+    <section class="case-end mt-5" id="next" aria-labelledby="end-title">
+      <div class="case-end-inner" data-reveal>
+        <p class="case-end-kicker">Thanks for reading</p>
+        <h2 class="case-end-title" id="end-title">Let’s talk about your next product.</h2>
+        <p class="case-end-text">I’m open to full-time UI/UX roles. If this way of working fits your team, I’d love to hear from you.</p>
+        <div class="case-end-actions">
+          <a class="case-end-btn is-primary" href="mailto:yueqingwang94@gmail.com">Email me</a>
+          <a class="case-end-btn" href="https://www.linkedin.com/in/yueqingwang94/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="case-end-btn is-quiet" href="index.html">Back to home</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer mt-5" id="contact">
+    <div class="container py-5 px-4 px-lg-5 footer-content">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <div class="footer-brand">
+            <div class="footer-logo-mark">YW</div>
+
+            <div>
+              <p class="footer-logo-text mb-2">Yueqing Wang</p>
+              <p class="footer-info mb-0">
+                UI / UX designer focused on simple, thoughtful, and visually engaging digital experiences.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h4 class="footer-title mb-3">Quick Links</h4>
+          <ul class="footer-links list-unstyled mb-0">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#featured">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <h4 class="footer-title mb-3">Info</h4>
+          <ul class="footer-links list-unstyled mb-0">
+            <li><a href="mailto:yueqingwang94@gmail.com">yueqingwang94<wbr />@gmail.com</a></li>
+            <li><span>Charlotte, NC</span></li>
+            <li><span>Open to full-time UI/UX roles</span></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3">
+          <h4 class="footer-title mb-3">Socials</h4>
+          <div class="footer-socials">
+            <a href="https://www.linkedin.com/in/yueqingwang94/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom mt-5 pt-4">
+        <p class="footer-meta mb-0">© 2026 Yueqing Wang. All rights reserved.</p>
+        <p class="footer-meta mb-0">Designed and built by Yueqing Wang.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
