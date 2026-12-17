@@ -2,7 +2,8 @@
    First visit of a session (homepage): the logo shows 王曰庆 while the meteor shower plays. When the last
    meteor hits it, meteor-shower.js calls window.ywLogo.land(): the characters are sucked into the centre of
    the logo on a spiral, and Yueqing Wang streams back out of the same point, letter by letter.
-   Every other page load plays a quicker version once, and hovering the logo (mouse or trackpad) swaps the
+   Every other page load plays a quicker version once: right away, or, the first time a page is opened in a
+   session, when that page's shorter shower hits the logo. Hovering the logo (mouse or trackpad) swaps the
    names with it too.
    Everything runs on the Web Animations API with plain numbers (no CSS variables inside keyframes), which
    Safari animates as reliably as Chrome. */
@@ -190,6 +191,27 @@
   const fontsReady = () =>
     document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, wait(900)]) : Promise.resolve();
 
+  // window.ywLogo lets the meteors (meteor-shower.js) time the swap: hold() asks the logo to wait,
+  // land() swaps it. Whatever happens, a failsafe swaps it in the end.
+  let landed = false;
+  const api = (window.ywLogo = {
+    waiting: intro,
+    hold() {
+      if (!landed) api.waiting = true;
+    },
+    land() {
+      if (landed) return;
+      landed = true;
+      api.waiting = false;
+      fontsReady()
+        .then(() => request(false, intro ? "slow" : "quick"))
+        .then(() => {
+          if (intro) glow();
+          enableHover();
+        });
+    }
+  });
+
   if (intro) {
     try {
       sessionStorage.setItem("yw-intro-seen", "1");
@@ -197,29 +219,17 @@
       /* Storage blocked: the entrance plays again next time, which is fine. */
     }
     take(true);
-    let landed = false;
-    window.ywLogo = {
-      waiting: true,
-      land() {
-        if (landed) return;
-        landed = true;
-        window.ywLogo.waiting = false;
-        fontsReady()
-          .then(() => request(false, "slow"))
-          .then(() => {
-            glow();
-            enableHover();
-          });
-      }
-    };
     // If the meteors never arrive (a script failed to load), swap the names anyway.
-    setTimeout(() => window.ywLogo.land(), 7000);
+    setTimeout(api.land, 7000);
   } else {
-    // Any other page load: the Chinese name shows for a moment, then the quick swirl swaps it.
+    // Any other page load: the Chinese name shows for a moment, then the quick swirl swaps it, unless the
+    // meteors asked it to wait for their last one (the first time a page is opened in a session).
     take(true);
     fontsReady()
       .then(() => wait(450))
-      .then(() => request(false, "quick"))
-      .then(enableHover);
+      .then(() => {
+        if (!api.waiting) api.land();
+      });
+    setTimeout(api.land, 5000);
   }
 })();

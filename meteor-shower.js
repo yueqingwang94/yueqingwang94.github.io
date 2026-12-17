@@ -1,53 +1,84 @@
-/* Meteors, after the first demo of the shadcn "Meteors" background: every meteor travels the same way,
+/* Meteors across the whole window, after the shadcn "Meteors" background: every meteor travels the same way,
    but each has its own size, tail, brightness, speed and starting point, so the shower has depth.
-   A small bright head, a thin tail that fades.
-   Here they run from the bottom right toward the top left, where the logo is.
-   - Entrance (first visit of a session, homepage only): a shower of parallel meteors; the last one is
-     lined up exactly on the logo, and its hit starts the logo's swirl (window.ywLogo.land()).
-   - Afterwards, on every page: one meteor at the same angle slides across every few seconds.
+   A small bright head, a thin tail that fades. They run from the bottom right toward the top left, where the
+   logo is, in one fixed layer over the page, so they keep falling wherever you scroll, on every page.
+   - Homepage, first visit of a session: the full shower; the last meteor is lined up exactly on the logo,
+     and its hit starts the logo's swirl (window.ywLogo.land()).
+   - Any other page, first visit of a session: a shorter shower that ends the same way.
+   - Afterwards: one meteor at the same angle slides across every few seconds (less often on project pages,
+     which people read).
+   Each page can colour its meteors (--meteor-head-rgb, --meteor-tail-rgb, --meteor-glow-rgb in styles.css).
    Meteors move with the Web Animations API and plain numbers, so Safari plays them like Chrome does. */
 (() => {
   "use strict";
 
   const root = document.documentElement;
-  const header = document.querySelector("[data-meteors]");
-  const field = header && header.querySelector(".meteor-field");
-  const logo = header && header.querySelector(".brand-logo");
+  const logo = document.querySelector(".site-header .brand-logo");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (!header || !field || !logo || reduceMotion.matches || typeof logo.animate !== "function") return;
+  if (!document.body || reduceMotion.matches || typeof document.body.animate !== "function") return;
 
-  // The entrance runs on the homepage only while the logo is waiting for it (logo-swirl.js shows the
-  // Chinese name on the first visit of a session). If that script failed, the page's logo-intro class still says so.
-  const playIntro =
-    header.hasAttribute("data-meteor-intro") &&
-    ((window.ywLogo && window.ywLogo.waiting === true) || root.classList.contains("logo-intro"));
+  // One sky for the whole window. It ignores the pointer and sits under the case study's section bar.
+  const sky = document.createElement("div");
+  sky.className = "meteor-sky";
+  sky.setAttribute("aria-hidden", "true");
+  document.body.appendChild(sky);
+
+  const home = !!document.querySelector("[data-meteor-intro]");
+  const logoApi = window.ywLogo;
+
+  // The homepage entrance runs while the logo is waiting for it (logo-swirl.js shows the Chinese name on the
+  // first visit of a session). If that script failed, the page's logo-intro class still says so.
+  const intro = home && ((logoApi && logoApi.waiting === true) || root.classList.contains("logo-intro"));
+
+  // Other pages greet you with a shorter shower the first time you open them in a session.
+  // If storage is blocked (Safari private windows), they greet you every time, which is fine.
+  let greet = false;
+  if (!home && logo) {
+    const key = "yw-shower:" + location.pathname;
+    try {
+      greet = !sessionStorage.getItem(key);
+      sessionStorage.setItem(key, "1");
+    } catch (error) {
+      greet = true;
+    }
+    // Ask the logo to wait for the last meteor instead of swapping on its own.
+    if (greet && logoApi && typeof logoApi.hold === "function") logoApi.hold();
+  }
 
   const DEG = Math.PI / 180;
   const SPEED = 0.34; // px per ms for the shower and the ambient meteors: one steady pace
+  const between = (min, max) => min + Math.random() * (max - min);
+  const land = () => {
+    if (window.ywLogo && typeof window.ywLogo.land === "function") window.ywLogo.land();
+  };
 
   function geometry() {
-    const area = field.getBoundingClientRect();
-    const mark = logo.getBoundingClientRect();
-    const width = area.width;
-    const height = area.height;
-    const target = { x: mark.left - area.left + mark.width / 2, y: mark.top - area.top + mark.height / 2 };
-    // One angle for every meteor: the line from the bottom-right corner to the logo, kept between
+    const width = sky.clientWidth;
+    const height = sky.clientHeight;
+    // One angle for every meteor: roughly the window's diagonal toward the logo's corner, kept between
     // 25° and 55° above the horizontal so it reads as a diagonal shower on any screen.
-    const raw = Math.atan2(height - target.y, width - target.x);
-    const angle = Math.min(55 * DEG, Math.max(25 * DEG, raw));
+    const angle = Math.min(55 * DEG, Math.max(25 * DEG, Math.atan2(height * 0.94, width * 0.92)));
+    // The logo, if it is on screen.
+    let target = null;
+    if (logo) {
+      const mark = logo.getBoundingClientRect();
+      if (mark.width && mark.bottom > 0 && mark.top < height) {
+        target = { x: mark.left + mark.width / 2, y: mark.top + mark.height / 2 };
+      }
+    }
     return { width, height, target, angle, dx: -Math.cos(angle), dy: -Math.sin(angle) };
   }
 
   /* Points along the bottom edge and up the right edge, where meteors enter. */
   function entryPoint(g, t) {
-    const along = g.width * 0.7;    // from 30% to 100% of the bottom edge
-    const up = g.height * 0.8;      // then up the right edge
+    const along = g.width * 0.7; // from 30% to 100% of the bottom edge
+    const up = g.height * 0.8; // then up the right edge
     const s = t * (along + up);
     if (s <= along) return { x: g.width * 0.3 + s, y: g.height + 12 };
     return { x: g.width + 12, y: g.height - (s - along) };
   }
 
-  const between = (min, max) => min + Math.random() * (max - min);
+  const reach = (g) => Math.min(720, Math.max(360, Math.hypot(g.width, g.height) * 0.45));
 
   /* Each meteor gets its own character. "depth" places it in space: far ones are small, faint and slow,
      near ones are larger, brighter and faster. All of them still travel the same way. */
@@ -70,7 +101,7 @@
     meteor.style.setProperty("--head", `${head}px`);
     meteor.style.setProperty("--tail", `${Math.round(tail)}px`);
     meteor.style.setProperty("--glow", glow.toFixed(2));
-    field.appendChild(meteor);
+    sky.appendChild(meteor);
 
     // The element points its tail back along the path; translateX moves the head forward.
     const angle = ((g.angle + tilt) / DEG).toFixed(2);
@@ -95,21 +126,22 @@
   /*----------- Entrance ----------*/
 
   function impact(point) {
-    const flash = document.createElement("span");
-    flash.className = "meteor-impact";
-    flash.style.setProperty("--x", `${point.x.toFixed(1)}px`);
-    flash.style.setProperty("--y", `${point.y.toFixed(1)}px`);
-    flash.addEventListener("animationend", () => flash.remove(), { once: true });
-    field.appendChild(flash);
-    if (window.ywLogo && typeof window.ywLogo.land === "function") window.ywLogo.land();
+    if (point && !reduceMotion.matches) {
+      const flash = document.createElement("span");
+      flash.className = "meteor-impact";
+      flash.style.setProperty("--x", `${point.x.toFixed(1)}px`);
+      flash.style.setProperty("--y", `${point.y.toFixed(1)}px`);
+      flash.addEventListener("animationend", () => flash.remove(), { once: true });
+      sky.appendChild(flash);
+    }
+    land();
   }
 
-  function shower() {
+  // `count` meteors start over `spread` ms; then the last one strikes the logo.
+  function shower({ count, spread, after }) {
     const g = geometry();
     const small = g.width < 600;
-    const count = small ? 12 : 22;
-    const base = Math.min(640, Math.max(360, Math.hypot(g.width, g.height) * 0.45));
-    const spread = 1900; // ms over which the shower starts
+    const base = reach(g);
 
     // Start times: one per slot across the spread, nudged within the slot and handed out in a
     // shuffled order, so the shower is irregular but never clumps.
@@ -140,10 +172,15 @@
     }
 
     // The last meteor, on the same angle, lined up on the logo. Its start is measured at launch so it
-    // still lands if the fonts or the layout shifted.
+    // still lands if the fonts or the layout shifted. If the logo has been scrolled away, the swap just plays.
     setTimeout(() => {
       const now = geometry();
-      // Walk back from the logo along the shared angle until just outside the header.
+      if (!now.target) {
+        land();
+        schedule(after);
+        return;
+      }
+      // Walk back from the logo along the shared angle until just outside the window.
       const toRight = (now.width + 16 - now.target.x) / Math.cos(now.angle);
       const toBottom = (now.height + 16 - now.target.y) / Math.sin(now.angle);
       const back = Math.min(toRight, toBottom);
@@ -159,7 +196,7 @@
         strike: true,
         onEnd: () => {
           impact(geometry().target);
-          schedule(5000);
+          schedule(after);
         }
       });
     }, spread + 300);
@@ -168,15 +205,13 @@
   /*----------- Afterwards: one meteor every few seconds ----------*/
 
   let timer = 0;
-  let visible = true;
 
   function ambient() {
     timer = 0;
-    if (visible && !document.hidden && !reduceMotion.matches) {
+    if (!document.hidden && !reduceMotion.matches) {
       const g = geometry();
-      const base = Math.min(640, Math.max(360, Math.hypot(g.width, g.height) * 0.45));
       // A single meteor, never too faint to notice, with its own size, speed and length.
-      const look = character(base, g.width < 600, between(0.35, 1));
+      const look = character(reach(g), g.width < 600, between(0.35, 1));
       const point = entryPoint(g, between(0.1, 0.95));
       launch({
         g,
@@ -193,31 +228,39 @@
     schedule();
   }
 
-  function schedule(wait = 4000 + Math.random() * 3000) {
+  // Project pages are for reading, so their meteors come less often.
+  function schedule(wait = home ? between(4000, 7000) : between(6500, 10500)) {
     clearTimeout(timer);
-    timer = setTimeout(ambient, wait);
-  }
-
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver((entries) => {
-      visible = entries[0].isIntersecting;
-    }).observe(header);
+    if (!reduceMotion.matches) timer = setTimeout(ambient, wait);
   }
 
   const onReduce = (event) => {
     if (!event.matches) return;
     clearTimeout(timer);
-    field.textContent = "";
-    if (window.ywLogo) window.ywLogo.land();
+    sky.textContent = "";
+    land();
   };
   // Safari before 14 only knows the older addListener.
   if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", onReduce);
   else if (reduceMotion.addListener) reduceMotion.addListener(onReduce);
 
-  if (playIntro) {
-    // Give the fonts a moment so the logo has its final size, then start the shower.
-    const fonts = document.fonts ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 900))]) : Promise.resolve();
-    fonts.then(() => setTimeout(shower, Math.max(0, 450 - performance.now())));
+  // Give the fonts a moment so the logo has its final size, then start.
+  const fontsReady = document.fonts
+    ? Promise.race([document.fonts.ready, new Promise((resolve) => setTimeout(resolve, 900))])
+    : Promise.resolve();
+
+  if (intro) {
+    fontsReady.then(() =>
+      setTimeout(() => {
+        const small = sky.clientWidth < 600;
+        shower({ count: small ? 12 : 22, spread: 1900, after: 5000 });
+      }, Math.max(0, 450 - performance.now()))
+    );
+  } else if (greet) {
+    fontsReady.then(() => {
+      const small = sky.clientWidth < 600;
+      shower({ count: small ? 7 : 12, spread: 1100, after: 6500 });
+    });
   } else {
     schedule(2500);
   }

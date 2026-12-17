@@ -26,6 +26,10 @@
   --accent-fill: var(--color-accent-100);
   --on-accent-fill: #0D0E10;
   --tint-rgb: var(--color-white-rgb);
+  /* Meteors: a white head and tail with a pale blue glow. */
+  --meteor-head-rgb: var(--color-white-rgb);
+  --meteor-tail-rgb: var(--color-white-rgb);
+  --meteor-glow-rgb: var(--color-accent-100-rgb);
   --shadow-card: 0 18px 48px rgba(0, 0, 0, 0.45);
   --shadow-strength: 0.35;
   --bs-body-bg: var(--page-bg);
@@ -60,6 +64,16 @@ body {
   background-color: var(--page-bg);
   color: var(--text-1);
   font-family: var(--font-body);
+}
+
+/* Phone browsers zoom the whole page out when anything pokes past its edge, even when html clips it, and the
+   scroll scatter parks items just off screen. Clipping on body too keeps phones at full size. Touch screens only:
+   on wide desktop windows it would cut the cards' shadows at the page's side padding. clip (not hidden) keeps the
+   case study's section bar sticky. */
+@media (pointer: coarse) {
+  body {
+    overflow-x: clip;
+  }
 }
 
 a:focus-visible,
@@ -295,13 +309,16 @@ span {
 }
 
 /* Meteors, after the shadcn "Meteors" background: a bright head and a thin tail that fades out.
-   They fly over the space photo and underneath the page content. */
-.meteor-field {
-  position: absolute;
+   They fly in one fixed layer over the whole window (meteor-shower.js adds it), so they keep falling wherever
+   you scroll, on every page. The layer ignores the pointer and sits under the case study's section bar.
+   Each page colours them with --meteor-head-rgb, --meteor-tail-rgb and --meteor-glow-rgb. */
+.meteor-sky {
+  position: fixed;
   inset: 0;
-  z-index: 1;
+  z-index: 15;
   overflow: hidden;
   pointer-events: none;
+  contain: strict;
 }
 
 .meteor {
@@ -309,10 +326,10 @@ span {
   width: var(--head, 2px);
   height: var(--head, 2px);
   border-radius: 50%;
-  background: rgb(var(--color-white-rgb));
+  background: rgb(var(--meteor-head-rgb));
   box-shadow:
-    0 0 0 1px rgba(var(--color-white-rgb), 0.08),
-    0 0 8px 1px rgba(var(--color-accent-100-rgb), calc(0.5 * var(--glow, 1)));
+    0 0 0 1px rgba(var(--meteor-head-rgb), 0.08),
+    0 0 8px 1px rgba(var(--meteor-glow-rgb), calc(0.5 * var(--glow, 1)));
   opacity: 0;
 }
 
@@ -326,25 +343,25 @@ span {
   transform: translateY(-50%);
   background: linear-gradient(
     90deg,
-    rgba(var(--color-white-rgb), 0.9),
-    rgba(var(--color-accent-100-rgb), 0.5) 30%,
-    rgba(var(--color-accent-100-rgb), 0)
+    rgba(var(--meteor-tail-rgb), 0.9),
+    rgba(var(--meteor-glow-rgb), 0.5) 30%,
+    rgba(var(--meteor-glow-rgb), 0)
   );
 }
 
 .meteor--strike {
   box-shadow:
-    0 0 0 1px rgba(var(--color-white-rgb), 0.18),
-    0 0 14px 4px rgba(var(--color-accent-100-rgb), 0.65);
+    0 0 0 1px rgba(var(--meteor-head-rgb), 0.18),
+    0 0 14px 4px rgba(var(--meteor-glow-rgb), 0.65);
 }
 
 .meteor--strike::before {
   height: 2px;
   background: linear-gradient(
     90deg,
-    rgb(var(--color-white-rgb)),
-    rgba(var(--color-accent-100-rgb), 0.7) 25%,
-    rgba(var(--color-accent-100-rgb), 0)
+    rgb(var(--meteor-tail-rgb)),
+    rgba(var(--meteor-glow-rgb), 0.7) 25%,
+    rgba(var(--meteor-glow-rgb), 0)
   );
 }
 
@@ -358,14 +375,19 @@ span {
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(var(--color-white-rgb), 0.55),
-    rgba(var(--color-accent-100-rgb), 0.25) 35%,
-    rgba(var(--color-accent-100-rgb), 0) 70%
+    rgba(var(--meteor-head-rgb), 0.55),
+    rgba(var(--meteor-glow-rgb), 0.25) 35%,
+    rgba(var(--meteor-glow-rgb), 0) 70%
   );
   opacity: 0;
   animation: meteor-impact 0.7s ease-out forwards;
 }
 
+@media print {
+  .meteor-sky {
+    display: none;
+  }
+}
 
 .intro-title,
 .intro-text {
@@ -1053,9 +1075,6 @@ span {
   .logo-cn {
     animation: none;
   }
-  .meteor-field {
-    display: none;
-  }
   .planet-tilt {
     transform: none !important;
   }
@@ -1403,6 +1422,10 @@ main > section {
   --bs-link-color-rgb: 138, 90, 16;
   --bs-link-hover-color-rgb: 36, 36, 36;
   --nav-glass-rgb: 250, 250, 250;
+  /* Amber meteors, like sparks: bright enough over the dark header, deep enough to show on paper. */
+  --meteor-head-rgb: 240, 178, 74;
+  --meteor-tail-rgb: 205, 136, 34;
+  --meteor-glow-rgb: 227, 162, 59;
 }
 
 .theme-reading .site-header,
