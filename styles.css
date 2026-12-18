@@ -351,20 +351,100 @@ span {
   );
 }
 
-.meteor--strike {
-  box-shadow:
-    0 0 0 1px rgba(var(--meteor-head-rgb), 0.18),
-    0 0 14px 4px rgba(var(--meteor-glow-rgb), 0.65);
+/* The spaceship that ends the entrance (meteor-shower.js). It flies the meteors' path nose first, its engine
+   and exhaust in the page's meteor glow colour, and shrinks into the logo as it hits. */
+.ship {
+  position: absolute;
+  width: var(--ship-w, 58px);
+  height: var(--ship-h, 24px);
+  margin: calc(var(--ship-h, 24px) / -2) 0 0 calc(var(--ship-w, 58px) / -2);
+  opacity: 0;
 }
 
-.meteor--strike::before {
-  height: 2px;
+.ship-body {
+  position: absolute;
+  inset: 0;
+  display: block;
+  filter: drop-shadow(0 0 6px rgba(var(--meteor-glow-rgb), 0.45));
+}
+
+.ship-body svg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Exhaust: a bright trail out of the nozzle, fading behind the ship. */
+.ship-body::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 88%;
+  width: var(--tail, 150px);
+  height: 3px;
+  border-radius: 2px;
+  transform: translateY(-50%);
   background: linear-gradient(
     90deg,
-    rgb(var(--meteor-tail-rgb)),
-    rgba(var(--meteor-glow-rgb), 0.7) 25%,
+    rgba(255, 255, 255, 0.95),
+    rgba(var(--meteor-glow-rgb), 0.75) 12%,
+    rgba(var(--meteor-glow-rgb), 0.25) 45%,
     rgba(var(--meteor-glow-rgb), 0)
   );
+}
+
+/* Engine flare at the nozzle, flickering. */
+.ship-body::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 92%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff, rgba(var(--meteor-glow-rgb), 0.8) 40%, rgba(var(--meteor-glow-rgb), 0) 70%);
+  animation: ship-flare 0.12s ease-in-out infinite alternate;
+}
+
+.ship-hull {
+  fill: #EDE8E0;
+}
+
+.ship-light {
+  fill: #FFFFFF;
+  opacity: 0.75;
+}
+
+.ship-shade {
+  fill: #A9A398;
+  opacity: 0.7;
+}
+
+.ship-wing {
+  fill: #C9D6EA;
+}
+
+.ship-wing--far {
+  fill: #8E9DB6;
+}
+
+.ship-glass {
+  fill: #16202F;
+}
+
+.ship-stripe {
+  fill: none;
+  stroke: rgb(var(--meteor-glow-rgb));
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+
+.ship-nozzle {
+  fill: #5F6B80;
 }
 
 .meteor-impact {
@@ -924,6 +1004,17 @@ span {
 }
 
 /*----------- Animations ----------*/
+
+@keyframes ship-flare {
+  from {
+    opacity: 0.7;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
 
 @keyframes meteor-impact {
   0% {

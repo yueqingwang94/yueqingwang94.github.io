@@ -2,8 +2,8 @@
    but each has its own size, tail, brightness, speed and starting point, so the shower has depth.
    A small bright head, a thin tail that fades. They run from the bottom right toward the top left, where the
    logo is, in one fixed layer over the page, so they keep falling wherever you scroll, on every page.
-   - Homepage, first visit of a session: the full shower; the last meteor is lined up exactly on the logo,
-     and its hit starts the logo's swirl (window.ywLogo.land()).
+   - Homepage, first visit of a session: the full shower, then a small spaceship flies the same path, lined up
+     exactly on the logo, and dives into it: its hit shatters the logo like glass (window.ywLogo.land(point)).
    - Any other page, first visit of a session: a shorter shower that ends the same way.
    - Afterwards: one meteor at the same angle slides across every few seconds (less often on project pages,
      which people read).
@@ -48,8 +48,9 @@
   const DEG = Math.PI / 180;
   const SPEED = 0.34; // px per ms for the shower and the ambient meteors: one steady pace
   const between = (min, max) => min + Math.random() * (max - min);
-  const land = () => {
-    if (window.ywLogo && typeof window.ywLogo.land === "function") window.ywLogo.land();
+  // `point` is where the ship hit (window coordinates); the logo shatters from there. Without one it swirls.
+  const land = (point) => {
+    if (window.ywLogo && typeof window.ywLogo.land === "function") window.ywLogo.land(point);
   };
 
   function geometry() {
@@ -93,9 +94,9 @@
     };
   }
 
-  function launch({ x, y, distance, duration, delay = 0, head = 2, tail = 100, glow = 1, tilt = 0, strike = false, g, onEnd }) {
+  function launch({ x, y, distance, duration, delay = 0, head = 2, tail = 100, glow = 1, tilt = 0, g, onEnd }) {
     const meteor = document.createElement("span");
-    meteor.className = strike ? "meteor meteor--strike" : "meteor";
+    meteor.className = "meteor";
     meteor.style.left = `${x.toFixed(1)}px`;
     meteor.style.top = `${y.toFixed(1)}px`;
     meteor.style.setProperty("--head", `${head}px`);
@@ -107,18 +108,60 @@
     const angle = ((g.angle + tilt) / DEG).toFixed(2);
     const at = (progress) => `rotate(${angle}deg) translateX(${(-distance * progress).toFixed(1)}px)`;
     const timing = { duration: Math.round(duration), delay: Math.round(delay), fill: "both" };
-    const move = meteor.animate(
-      [{ transform: at(0) }, { transform: at(1) }],
-      Object.assign({ easing: strike ? "cubic-bezier(0.5, 0, 0.9, 0.6)" : "linear" }, timing)
-    );
-    meteor.animate(
-      strike
-        ? [{ opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 1 }]
-        : [{ opacity: 0 }, { opacity: glow, offset: 0.08 }, { opacity: glow, offset: 0.7 }, { opacity: 0 }],
+    const move = meteor.animate([{ transform: at(0) }, { transform: at(1) }], Object.assign({ easing: "linear" }, timing));
+    meteor.animate([{ opacity: 0 }, { opacity: glow, offset: 0.08 }, { opacity: glow, offset: 0.7 }, { opacity: 0 }], timing);
+    move.onfinish = () => {
+      meteor.remove();
+      if (onEnd) onEnd();
+    };
+  }
+
+  /*----------- The spaceship ----------*/
+
+  // A small ship drawn nose-left, so the meteors' rotate(angle) translateX(-distance) flies it nose first.
+  const SHIP_SVG =
+    '<svg viewBox="0 0 64 26" focusable="false" aria-hidden="true">' +
+    '<path class="ship-wing" d="M27 9 L44 1.5 L51 1.5 L45 10 Z"/>' +
+    '<path class="ship-wing ship-wing--far" d="M27 17 L44 24.5 L51 24.5 L45 16 Z"/>' +
+    '<path class="ship-hull" d="M1 13 C9 8.2 22 6.6 38 6.8 L54 8.2 Q57 13 54 17.8 L38 19.2 C22 19.4 9 17.8 1 13 Z"/>' +
+    '<path class="ship-light" d="M3 12.4 C11 8.9 23 7.6 38 7.8 L53 9 L53 10.4 L38 9.8 C24 9.7 12 10.6 3 12.4 Z"/>' +
+    '<path class="ship-shade" d="M3 13.8 C12 16.6 24 17.6 38 17.6 L53 16.4 L53 17.4 L38 18.6 C23 18.8 11 17.2 3 13.8 Z"/>' +
+    '<path class="ship-glass" d="M12 11.6 C16 9.6 23 9.2 28 10.2 C24.5 12 17.5 12.4 12 11.6 Z"/>' +
+    '<path class="ship-stripe" d="M30 13 L51 13"/>' +
+    '<rect class="ship-nozzle" x="54" y="9.6" width="4.5" height="6.8" rx="1.2"/>' +
+    "</svg>";
+
+  // The ship flies the strike path, speeds up at the end, and shrinks into the logo as if it dives into it.
+  function fly({ g, x, y, distance, duration, onEnd }) {
+    const small = g.width < 600;
+    const ship = document.createElement("span");
+    ship.className = "ship";
+    ship.style.left = `${x.toFixed(1)}px`;
+    ship.style.top = `${y.toFixed(1)}px`;
+    ship.style.setProperty("--ship-w", small ? "40px" : "58px");
+    ship.style.setProperty("--ship-h", small ? "16px" : "24px");
+    ship.style.setProperty("--tail", small ? "90px" : "150px");
+    const body = document.createElement("span");
+    body.className = "ship-body";
+    body.innerHTML = SHIP_SVG;
+    ship.appendChild(body);
+    sky.appendChild(ship);
+
+    const angle = (g.angle / DEG).toFixed(2);
+    const at = (progress) => `rotate(${angle}deg) translateX(${(-distance * progress).toFixed(1)}px)`;
+    const timing = { duration: Math.round(duration), fill: "both" };
+    const move = ship.animate([{ transform: at(0) }, { transform: at(1) }], Object.assign({ easing: "cubic-bezier(0.3, 0.2, 0.85, 0.5)" }, timing));
+    ship.animate([{ opacity: 0 }, { opacity: 1, offset: 0.06 }, { opacity: 1 }], timing);
+    body.animate(
+      [
+        { transform: "scale(1)", opacity: 1 },
+        { transform: "scale(1)", opacity: 1, offset: 0.88 },
+        { transform: "scale(0.3)", opacity: 0 }
+      ],
       timing
     );
     move.onfinish = () => {
-      meteor.remove();
+      ship.remove();
       if (onEnd) onEnd();
     };
   }
@@ -134,10 +177,10 @@
       flash.addEventListener("animationend", () => flash.remove(), { once: true });
       sky.appendChild(flash);
     }
-    land();
+    land(point || undefined);
   }
 
-  // `count` meteors start over `spread` ms; then the last one strikes the logo.
+  // `count` meteors start over `spread` ms; then the spaceship strikes the logo.
   function shower({ count, spread, after }) {
     const g = geometry();
     const small = g.width < 600;
@@ -171,7 +214,7 @@
       });
     }
 
-    // The last meteor, on the same angle, lined up on the logo. Its start is measured at launch so it
+    // Then the spaceship, on the same angle, lined up on the logo. Its start is measured at launch so it
     // still lands if the fonts or the layout shifted. If the logo has been scrolled away, the swap just plays.
     setTimeout(() => {
       const now = geometry();
@@ -184,16 +227,12 @@
       const toRight = (now.width + 16 - now.target.x) / Math.cos(now.angle);
       const toBottom = (now.height + 16 - now.target.y) / Math.sin(now.angle);
       const back = Math.min(toRight, toBottom);
-      launch({
+      fly({
         g: now,
         x: now.target.x - now.dx * back,
         y: now.target.y - now.dy * back,
         distance: back,
-        duration: Math.min(1500, Math.max(900, back / (SPEED * 2.4))),
-        head: 4,
-        tail: small ? 150 : 240,
-        glow: 1,
-        strike: true,
+        duration: Math.min(1600, Math.max(1000, back / (SPEED * 2))),
         onEnd: () => {
           impact(geometry().target);
           schedule(after);
