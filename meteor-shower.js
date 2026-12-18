@@ -117,35 +117,20 @@
 
   /*----------- The spaceship ----------*/
 
-  // A small ship drawn nose-left, so the meteors' rotate(angle) translateX(-distance) flies it nose first.
-  const SHIP_SVG =
-    '<svg viewBox="0 0 64 26" focusable="false" aria-hidden="true">' +
-    '<path class="ship-wing" d="M27 9 L44 1.5 L51 1.5 L45 10 Z"/>' +
-    '<path class="ship-wing ship-wing--far" d="M27 17 L44 24.5 L51 24.5 L45 16 Z"/>' +
-    '<path class="ship-hull" d="M1 13 C9 8.2 22 6.6 38 6.8 L54 8.2 Q57 13 54 17.8 L38 19.2 C22 19.4 9 17.8 1 13 Z"/>' +
-    '<path class="ship-light" d="M3 12.4 C11 8.9 23 7.6 38 7.8 L53 9 L53 10.4 L38 9.8 C24 9.7 12 10.6 3 12.4 Z"/>' +
-    '<path class="ship-shade" d="M3 13.8 C12 16.6 24 17.6 38 17.6 L53 16.4 L53 17.4 L38 18.6 C23 18.8 11 17.2 3 13.8 Z"/>' +
-    '<path class="ship-glass" d="M12 11.6 C16 9.6 23 9.2 28 10.2 C24.5 12 17.5 12.4 12 11.6 Z"/>' +
-    '<path class="ship-stripe" d="M30 13 L51 13"/>' +
-    '<rect class="ship-nozzle" x="54" y="9.6" width="4.5" height="6.8" rx="1.2"/>' +
-    "</svg>";
-
-  // The ship flies the strike path, speeding up, until its nose meets the logo. onHit() tells it how long the
+  // ship.js draws the ship nose-left, so the meteors' rotate(angle) translateX(-distance) flies it nose first.
+  // It flies the strike path, speeding up, until its nose meets the logo. onHit() tells it how long the
   // glass holds (ms). Like a hammer it does not stop: it slows hard and shudders as it drives into the name
   // for that long, then breaks through and shoots off past the logo.
   function fly({ g, x, y, distance, duration, onHit }) {
     const small = g.width < 600;
-    const ship = document.createElement("span");
-    ship.className = "ship";
+    // The ship is drawn by ship.js; if that failed to load, the glass still breaks, just without a ship.
+    if (typeof window.ywShip !== "function") {
+      if (onHit) onHit();
+      return;
+    }
+    const ship = window.ywShip({ w: small ? 40 : 58, h: small ? 16 : 24, tail: small ? 90 : 150 });
     ship.style.left = `${x.toFixed(1)}px`;
     ship.style.top = `${y.toFixed(1)}px`;
-    ship.style.setProperty("--ship-w", small ? "40px" : "58px");
-    ship.style.setProperty("--ship-h", small ? "16px" : "24px");
-    ship.style.setProperty("--tail", small ? "90px" : "150px");
-    const body = document.createElement("span");
-    body.className = "ship-body";
-    body.innerHTML = SHIP_SVG;
-    ship.appendChild(body);
     sky.appendChild(ship);
 
     const angle = (g.angle / DEG).toFixed(2);
