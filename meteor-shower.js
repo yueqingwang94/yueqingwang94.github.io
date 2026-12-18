@@ -41,7 +41,7 @@
     } catch (error) {
       greet = true;
     }
-    // Ask the logo to wait for the last meteor instead of swapping on its own.
+    // Ask the logo to wait for the spaceship instead of swapping on its own.
     if (greet && logoApi && typeof logoApi.hold === "function") logoApi.hold();
   }
 

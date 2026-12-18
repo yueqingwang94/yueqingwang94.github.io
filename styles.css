@@ -671,8 +671,8 @@ span {
   filter: blur(0);
 }
 
-/* The logo swirl (logo-swirl.js). When the last meteor hits the logo, 王曰庆 is sucked into its centre on a
-   spiral and Yueqing Wang streams back out. The script moves the letters; these rules say which name shows. */
+/* The logo (logo-swirl.js). On the entrance the spaceship's hit shatters 王曰庆 and the glass comes back
+   together as Yueqing Wang; elsewhere the names swirl. The script moves the pieces; these rules say which name shows. */
 .logo-intro .brand-logo .logo-text {
   animation: none;
 }

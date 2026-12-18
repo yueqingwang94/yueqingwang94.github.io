@@ -212,6 +212,7 @@
     const r = el.getBoundingClientRect();
     const piece = document.createElement("span");
     piece.className = "logo-shard";
+    piece.setAttribute("aria-hidden", "true");
     piece.style.left = px(box.left);
     piece.style.top = px(box.top);
     piece.style.width = px(box.width);
