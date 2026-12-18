@@ -711,6 +711,55 @@ span {
   opacity: 1;
 }
 
+/* The glass (logo-swirl.js): while the spaceship's hit shatters the logo, the real names hide under pieces of
+   glass that each hold a copy of the name, and bright cracks draw out from the hit. */
+.site-header .brand-logo.logo-ready.is-shattering .logo-text {
+  opacity: 0;
+}
+
+.brand-logo .logo-shard {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.brand-logo .logo-shard-pane {
+  position: absolute;
+  inset: 0;
+  display: block;
+  opacity: 0;
+  /* Brightest at the hit, clear at the plate's edges, so the glass never reads as a box. */
+  background: radial-gradient(
+    ellipse closest-side at var(--hx, 50%) var(--hy, 50%),
+    rgba(var(--meteor-glow-rgb), 0.28),
+    rgba(255, 255, 255, 0.07) 50%,
+    rgba(var(--meteor-glow-rgb), 0)
+  );
+}
+
+.brand-logo .logo-shard-text {
+  position: absolute;
+  display: block;
+  white-space: pre;
+}
+
+.brand-logo .logo-cracks {
+  position: absolute;
+  z-index: 3;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 0 3px rgba(var(--meteor-glow-rgb), 0.9));
+}
+
+.brand-logo .logo-cracks path {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.92);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+
 /* One span per letter while it flies; the site's 16px rule for spans must not reach them. */
 .brand-logo .logo-ch {
   display: inline-block;

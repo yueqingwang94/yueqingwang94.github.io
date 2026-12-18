@@ -1,10 +1,10 @@
-/* Logo swirl.
-   First visit of a session (homepage): the logo shows 王曰庆 while the meteor shower plays. When the last
-   meteor hits it, meteor-shower.js calls window.ywLogo.land(): the characters are sucked into the centre of
-   the logo on a spiral, and Yueqing Wang streams back out of the same point, letter by letter.
-   Every other page load plays a quicker version once: right away, or, the first time a page is opened in a
-   session, when that page's shorter shower hits the logo. Hovering the logo (mouse or trackpad) swaps the
-   names with it too.
+/* Logo entrance and swirl.
+   First visit of a session (homepage): the logo shows 王曰庆 while the meteor shower plays. Then a spaceship
+   dives into it and meteor-shower.js calls window.ywLogo.land(point): the name cracks from the hit like a
+   windscreen, shatters into glass pieces, and the pieces fly back together as Yueqing Wang.
+   The first time any other page is opened in a session, its shorter shower ends the same way. Every other
+   page load swaps the names with a quick swirl (the characters are sucked into the centre of the logo on a
+   spiral and the other name streams back out), and hovering the logo (mouse or trackpad) swirls them too.
    Everything runs on the Web Animations API with plain numbers (no CSS variables inside keyframes), which
    Safari animates as reliably as Chrome. */
 (() => {
@@ -166,6 +166,201 @@
     }
   }
 
+  /*----------- Glass: the spaceship's hit ----------*/
+
+  const GLASS = { crack: 110, hold: 150, out: 520, inAt: 430, in: 560, inStagger: 140, pad: 12 };
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const rand = (min, max) => min + Math.random() * (max - min);
+  const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+
+  // The glass: a plate a little larger than both names, in the logo's own coordinates.
+  function plate() {
+    const L = logo.getBoundingClientRect();
+    const a = cn.getBoundingClientRect();
+    const b = en.getBoundingClientRect();
+    const left = Math.min(a.left, b.left) - L.left - GLASS.pad;
+    const top = Math.min(a.top, b.top) - L.top - GLASS.pad;
+    const right = Math.max(a.right, b.right) - L.left + GLASS.pad;
+    const bottom = Math.max(a.bottom, b.bottom) - L.top + GLASS.pad;
+    return { L, left, top, width: right - left, height: bottom - top };
+  }
+
+  // A windscreen break around the hit (hx, hy): rays at uneven angles, crossed by two uneven rings.
+  // The pieces are the cells between them: a small fan at the hit, then two rings of four-sided pieces,
+  // the outer ones reaching far past the plate so together they cover all of it.
+  function breakPattern(box, hx, hy) {
+    const n = 10;
+    const turn = rand(0, Math.PI * 2);
+    const angles = Array.from({ length: n }, (_, i) => turn + ((i + rand(-0.32, 0.32)) * Math.PI * 2) / n);
+    const inner = angles.map(() => (rand(0.35, 0.6) * box.height) / 2 + 6);
+    const outer = angles.map((_, i) => Math.max(inner[i] + 12, (rand(0.3, 0.55) * box.width) / 2 + 14));
+    const far = Math.hypot(box.width, box.height) * 2;
+    const at = (i, r) => [hx + Math.cos(angles[i]) * r, hy + Math.sin(angles[i]) * r];
+    const pieces = [];
+    for (let i = 0; i < n; i += 1) {
+      const j = (i + 1) % n;
+      pieces.push([[hx, hy], at(i, inner[i]), at(j, inner[j])]);
+      pieces.push([at(i, inner[i]), at(i, outer[i]), at(j, outer[j]), at(j, inner[j])]);
+      pieces.push([at(i, outer[i]), at(i, far), at(j, far), at(j, outer[j])]);
+    }
+    return { n, angles, inner, outer, at, pieces };
+  }
+
+  // One piece of glass: the plate clipped to the piece's shape, holding a copy of the name in its place.
+  function cut(el, box, shape, hx, hy) {
+    const style = getComputedStyle(el);
+    const r = el.getBoundingClientRect();
+    const piece = document.createElement("span");
+    piece.className = "logo-shard";
+    piece.style.left = px(box.left);
+    piece.style.top = px(box.top);
+    piece.style.width = px(box.width);
+    piece.style.height = px(box.height);
+    const polygon = `polygon(${shape.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(", ")})`;
+    piece.style.webkitClipPath = polygon;
+    piece.style.clipPath = polygon;
+    // It turns around the middle of the part of it that is on the plate.
+    const mx = clamp(shape.reduce((sum, p) => sum + p[0], 0) / shape.length, 0, box.width);
+    const my = clamp(shape.reduce((sum, p) => sum + p[1], 0) / shape.length, 0, box.height);
+    piece.style.transformOrigin = `${px(mx)} ${px(my)}`;
+
+    const pane = document.createElement("span");
+    pane.className = "logo-shard-pane";
+    pane.style.setProperty("--hx", px(hx));
+    pane.style.setProperty("--hy", px(hy));
+    const glyphs = document.createElement("span");
+    glyphs.className = "logo-shard-text";
+    glyphs.textContent = el.textContent;
+    if (el.lang) glyphs.lang = el.lang;
+    Object.assign(glyphs.style, {
+      left: px(r.left - box.L.left - box.left),
+      top: px(r.top - box.L.top - box.top),
+      width: px(r.width),
+      height: px(r.height),
+      fontFamily: style.fontFamily,
+      fontSize: style.fontSize,
+      fontWeight: style.fontWeight,
+      fontStyle: style.fontStyle,
+      letterSpacing: style.letterSpacing,
+      lineHeight: style.lineHeight,
+      color: style.color
+    });
+    piece.append(pane, glyphs);
+    const d = Math.hypot(mx - hx, my - hy) || 1;
+    return { piece, pane, ux: (mx - hx) / d, uy: (my - hy) / d, d: Math.min(d, 120) };
+  }
+
+  // Thin bright lines racing out from the hit: every ray to the plate's edge, the inner ring, and the parts
+  // of the outer ring that sit on the plate.
+  function cracks(box, pattern, hx, hy) {
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("class", "logo-cracks");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("width", box.width.toFixed(1));
+    svg.setAttribute("height", box.height.toFixed(1));
+    svg.style.left = px(box.left);
+    svg.style.top = px(box.top);
+    const inside = ([x, y]) => x >= 0 && y >= 0 && x <= box.width && y <= box.height;
+    const lines = [];
+    const add = (points, delay) => {
+      const path = document.createElementNS(SVG_NS, "path");
+      path.setAttribute("d", points.map(([x, y], k) => `${k ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" "));
+      let length = 0;
+      for (let k = 1; k < points.length; k += 1) length += Math.hypot(points[k][0] - points[k - 1][0], points[k][1] - points[k - 1][1]);
+      svg.appendChild(path);
+      lines.push({ path, length, delay });
+    };
+    pattern.angles.forEach((a) => {
+      const cos = Math.cos(a);
+      const sin = Math.sin(a);
+      const reach = Math.min(cos > 0 ? (box.width - hx) / cos : cos < 0 ? -hx / cos : Infinity, sin > 0 ? (box.height - hy) / sin : sin < 0 ? -hy / sin : Infinity);
+      add([[hx, hy], [hx + cos * reach, hy + sin * reach]], 0);
+    });
+    for (let i = 0; i < pattern.n; i += 1) {
+      const j = (i + 1) % pattern.n;
+      add([pattern.at(i, pattern.inner[i]), pattern.at(j, pattern.inner[j])], GLASS.crack * 0.35);
+      const a = pattern.at(i, pattern.outer[i]);
+      const b = pattern.at(j, pattern.outer[j]);
+      if (inside(a) && inside(b)) add([a, b], GLASS.crack * 0.6);
+    }
+    return { svg, lines };
+  }
+
+  // The name cracks from the hit, shatters, and the pieces fly back together as the other name.
+  async function shatter(hit, toCn) {
+    const from = showingCn ? cn : en;
+    const to = toCn ? cn : en;
+    const box = plate();
+    const hx = clamp(hit.x - box.L.left - box.left, 0, box.width);
+    const hy = clamp(hit.y - box.L.top - box.top, 0, box.height);
+    const pattern = breakPattern(box, hx, hy);
+    const broken = pattern.pieces.map((shape) => cut(from, box, shape, hx, hy));
+    const mended = breakPattern(box, hx, hy).pieces.map((shape) => cut(to, box, shape, hx, hy));
+    const lines = cracks(box, pattern, hx, hy);
+
+    // The glass goes in over the logo and the real names hide under it, all before the next frame.
+    logo.classList.add("is-shattering");
+    broken.concat(mended).forEach((s) => logo.appendChild(s.piece));
+    logo.appendChild(lines.svg);
+
+    // Whatever goes wrong from here, the glass comes off and the new name shows (the finally below).
+    try {
+      // Cracks first: each line draws itself from its start.
+      lines.lines.forEach(({ path, length, delay }) => {
+        path.style.strokeDasharray = `${length.toFixed(1)}px ${length.toFixed(1)}px`;
+        run(path, [{ strokeDashoffset: `${length.toFixed(1)}px` }, { strokeDashoffset: "0px" }], { duration: GLASS.crack, delay, easing: "ease-out", fill: "both" });
+      });
+      const cracksFor = GLASS.hold + 260;
+      run(lines.svg, [{ opacity: 1 }, { opacity: 1, offset: GLASS.hold / cracksFor }, { opacity: 0 }], { duration: cracksFor, fill: "both" });
+
+      // The old name: a hair's gap opens along the cracks, then the pieces burst outward, tumbling, catching
+      // the light as they go.
+      const split = GLASS.hold - GLASS.crack;
+      const outFor = split + GLASS.out;
+      broken.forEach((s) => {
+        const dist = (8 + s.d * 0.25) * rand(0.8, 1.25);
+        const turn = rand(-38, 38);
+        const at = (k) => `translate(${px(s.ux * dist * k)}, ${px(s.uy * dist * k)})`;
+        run(
+          s.piece,
+          [
+            { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, filter: "brightness(1)", easing: "linear" },
+            { transform: `translate(${px(s.ux * 1.2)}, ${px(s.uy * 1.2)}) rotate(0deg) scale(1)`, opacity: 1, filter: "brightness(1.3)", offset: split / outFor, easing: "cubic-bezier(0.15, 0.75, 0.3, 1)" },
+            { transform: `${at(0.4)} rotate(${(turn * 0.35).toFixed(1)}deg) scale(0.97)`, opacity: 1, filter: "brightness(1.9)", offset: (split + GLASS.out * 0.25) / outFor, easing: "cubic-bezier(0.2, 0.6, 0.35, 1)" },
+            { transform: `${at(1)} rotate(${turn.toFixed(1)}deg) scale(0.9)`, opacity: 0, filter: "brightness(1)" }
+          ],
+          { duration: outFor, delay: GLASS.crack + rand(0, 40), fill: "both" }
+        );
+        run(s.pane, [{ opacity: 0 }, { opacity: 1, offset: 0.2 }, { opacity: 1, offset: 0.4 }, { opacity: 0 }], { duration: GLASS.hold + GLASS.out, fill: "both" });
+      });
+
+      // The new name: pieces sweep in from around the hit and lock into place, nearest first.
+      const arrivals = mended.map((s) => {
+        const dist = (10 + s.d * 0.3) * rand(0.85, 1.25);
+        const turn = rand(-30, 30);
+        const timing = { duration: GLASS.in, delay: GLASS.inAt + (s.d / 120) * GLASS.inStagger * rand(0.6, 1), fill: "both" };
+        run(s.pane, [{ opacity: 0 }, { opacity: 0.6, offset: 0.6 }, { opacity: 0 }], timing);
+        return run(
+          s.piece,
+          [
+            { transform: `translate(${px(s.ux * dist)}, ${px(s.uy * dist)}) rotate(${turn.toFixed(1)}deg) scale(0.92)`, opacity: 0, filter: "brightness(1.8)" },
+            { transform: `translate(${px(s.ux * dist * 0.25)}, ${px(s.uy * dist * 0.25)}) rotate(${(turn * 0.2).toFixed(1)}deg) scale(0.99)`, opacity: 1, filter: "brightness(1.5)", offset: 0.45 },
+            { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, filter: "brightness(1)" }
+          ],
+          Object.assign({ easing: "cubic-bezier(0.2, 0.85, 0.25, 1)" }, timing)
+        );
+      });
+
+      await Promise.all(arrivals.map(done));
+    } finally {
+      show(toCn);
+      logo.classList.remove("is-shattering");
+      broken.concat(mended).forEach((s) => s.piece.remove());
+      lines.svg.remove();
+      live.splice(0).forEach((animation) => animation.cancel());
+    }
+  }
+
   // After the entrance, the new name catches the light for a moment.
   function glow() {
     en.animate(
@@ -191,22 +386,33 @@
   const fontsReady = () =>
     document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, wait(900)]) : Promise.resolve();
 
+  // The spaceship's hit, if it hit: a point in window coordinates, near the logo.
+  function hitPoint(hit) {
+    if (!hit || !Number.isFinite(hit.x) || !Number.isFinite(hit.y)) return null;
+    const box = logo.getBoundingClientRect();
+    const near = hit.x > box.left - 60 && hit.x < box.right + 60 && hit.y > box.top - 60 && hit.y < box.bottom + 60;
+    return near && box.bottom > 0 ? hit : null;
+  }
+
   // window.ywLogo lets the meteors (meteor-shower.js) time the swap: hold() asks the logo to wait,
-  // land() swaps it. Whatever happens, a failsafe swaps it in the end.
+  // land(point) shatters it from the spaceship's hit, land() without one swirls it. Whatever happens,
+  // a failsafe swaps it in the end.
   let landed = false;
   const api = (window.ywLogo = {
     waiting: intro,
     hold() {
       if (!landed) api.waiting = true;
     },
-    land() {
+    land(hit) {
       if (landed) return;
       landed = true;
       api.waiting = false;
+      const point = hitPoint(hit);
       fontsReady()
-        .then(() => request(false, intro ? "slow" : "quick"))
+        .then(() => (point ? shatter(point, false) : request(false, intro ? "slow" : "quick")))
+        .catch(() => show(false))
         .then(() => {
-          if (intro) glow();
+          if (intro || point) glow();
           enableHover();
         });
     }
