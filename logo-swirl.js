@@ -168,7 +168,10 @@
 
   /*----------- Glass: the spaceship's hit ----------*/
 
-  const GLASS = { crack: 110, hold: 150, out: 520, inAt: 430, in: 560, inStagger: 140, pad: 12 };
+  // Milliseconds from the moment the ship's nose meets the glass. Like a hammer blow, the break grows in
+  // jumps: a small star (crack1), longer cracks and a ring (crack2), cracks across the whole name (crack3),
+  // chips near the hit breaking away, then everything gives at once (giveWay) and the ship goes through.
+  const GLASS = { crack1: 70, crack2: 210, crack3: 400, giveWay: 560, out: 560, inAt: 900, in: 600, inStagger: 160, pad: 12 };
   const SVG_NS = "http://www.w3.org/2000/svg";
   const rand = (min, max) => min + Math.random() * (max - min);
   const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
@@ -251,8 +254,8 @@
     return { piece, pane, ux: (mx - hx) / d, uy: (my - hy) / d, d: Math.min(d, 120) };
   }
 
-  // Thin bright lines racing out from the hit: every ray to the plate's edge, the inner ring, and the parts
-  // of the outer ring that sit on the plate.
+  // Bright cracks from the hit: every ray to the plate's edge, the inner ring, and the parts of the outer ring
+  // that sit on the plate. Each line says when it is drawn (`grow`: [ms, px still hidden] steps).
   function cracks(box, pattern, hx, hy) {
     const svg = document.createElementNS(SVG_NS, "svg");
     svg.setAttribute("class", "logo-cracks");
@@ -263,37 +266,59 @@
     svg.style.top = px(box.top);
     const inside = ([x, y]) => x >= 0 && y >= 0 && x <= box.width && y <= box.height;
     const lines = [];
-    const add = (points, delay) => {
+    const add = (points, grow) => {
       const path = document.createElementNS(SVG_NS, "path");
       path.setAttribute("d", points.map(([x, y], k) => `${k ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" "));
       let length = 0;
       for (let k = 1; k < points.length; k += 1) length += Math.hypot(points[k][0] - points[k - 1][0], points[k][1] - points[k - 1][1]);
       svg.appendChild(path);
-      lines.push({ path, length, delay });
+      lines.push({ path, length, grow: grow(length) });
     };
-    pattern.angles.forEach((a) => {
+    pattern.angles.forEach((a, i) => {
       const cos = Math.cos(a);
       const sin = Math.sin(a);
       const reach = Math.min(cos > 0 ? (box.width - hx) / cos : cos < 0 ? -hx / cos : Infinity, sin > 0 ? (box.height - hy) / sin : sin < 0 ? -hy / sin : Infinity);
-      add([[hx, hy], [hx + cos * reach, hy + sin * reach]], 0);
+      // Rays grow in jumps: every other one starts as part of the small star, the rest join at the second
+      // jump; at the third they all run to the edge.
+      add([[hx, hy], [hx + cos * reach, hy + sin * reach]], (length) => {
+        const j = rand(0, 20);
+        const first = i % 2 ? 0 : Math.min(length, rand(7, 14));
+        const second = Math.min(length, Math.max(first + 6, length * rand(0.35, 0.6)));
+        return [
+          [GLASS.crack1 * 0.9 + j, length - first],
+          [GLASS.crack2 + j, length - first],
+          [GLASS.crack2 + 50 + j, length - second],
+          [GLASS.crack3 + j, length - second],
+          [GLASS.crack3 + 70 + j, 0]
+        ];
+      });
     });
     for (let i = 0; i < pattern.n; i += 1) {
       const j = (i + 1) % pattern.n;
-      add([pattern.at(i, pattern.inner[i]), pattern.at(j, pattern.inner[j])], GLASS.crack * 0.35);
+      const ring = (from, to) => (length) => [[from, length], [to, 0]];
+      add([pattern.at(i, pattern.inner[i]), pattern.at(j, pattern.inner[j])], ring(GLASS.crack2 + 30, GLASS.crack2 + 90));
       const a = pattern.at(i, pattern.outer[i]);
       const b = pattern.at(j, pattern.outer[j]);
-      if (inside(a) && inside(b)) add([a, b], GLASS.crack * 0.6);
+      if (inside(a) && inside(b)) add([a, b], ring(GLASS.crack3 + 20, GLASS.crack3 + 90));
     }
     return { svg, lines };
   }
 
-  // The name cracks from the hit, shatters, and the pieces fly back together as the other name.
+  // Keyframes from [ms, props] steps over `total` ms.
+  const steps = (list, total) => list.map(([ms, props]) => Object.assign({ offset: clamp(ms / total, 0, 1) }, props));
+
+  // The ship strikes the name and keeps going: cracks grow from the hit, chips near it break away, then
+  // everything gives and bursts forward the way the ship is going; the pieces fly back as the other name.
   async function shatter(hit, toCn) {
     const from = showingCn ? cn : en;
     const to = toCn ? cn : en;
     const box = plate();
     const hx = clamp(hit.x - box.L.left - box.left, 0, box.width);
     const hy = clamp(hit.y - box.L.top - box.top, 0, box.height);
+    // Which way the ship is going (unit vector); up and to the left if it did not say.
+    const sd = Math.hypot(hit.dx || 0, hit.dy || 0);
+    const ax = sd ? hit.dx / sd : -0.83;
+    const ay = sd ? hit.dy / sd : -0.55;
     const pattern = breakPattern(box, hx, hy);
     const broken = pattern.pieces.map((shape) => cut(from, box, shape, hx, hy));
     const mended = breakPattern(box, hx, hy).pieces.map((shape) => cut(to, box, shape, hx, hy));
@@ -306,33 +331,71 @@
 
     // Whatever goes wrong from here, the glass comes off and the new name shows (the finally below).
     try {
-      // Cracks first: each line draws itself from its start.
-      lines.lines.forEach(({ path, length, delay }) => {
+      // The cracks, each growing in its own jumps; they fade once the glass is gone.
+      lines.lines.forEach(({ path, length, grow }) => {
         path.style.strokeDasharray = `${length.toFixed(1)}px ${length.toFixed(1)}px`;
-        run(path, [{ strokeDashoffset: `${length.toFixed(1)}px` }, { strokeDashoffset: "0px" }], { duration: GLASS.crack, delay, easing: "ease-out", fill: "both" });
+        const at = (hidden) => ({ strokeDashoffset: `${hidden.toFixed(1)}px` });
+        run(path, steps([[0, at(length)], ...grow.map(([ms, hidden]) => [ms, at(hidden)]), [GLASS.giveWay, at(0)]], GLASS.giveWay), {
+          duration: GLASS.giveWay,
+          easing: "ease-out",
+          fill: "both"
+        });
       });
-      const cracksFor = GLASS.hold + 260;
-      run(lines.svg, [{ opacity: 1 }, { opacity: 1, offset: GLASS.hold / cracksFor }, { opacity: 0 }], { duration: cracksFor, fill: "both" });
+      const cracksFor = GLASS.giveWay + 220;
+      run(lines.svg, [{ opacity: 1 }, { opacity: 1, offset: GLASS.giveWay / cracksFor }, { opacity: 0 }], { duration: cracksFor, fill: "both" });
 
-      // The old name: a hair's gap opens along the cracks, then the pieces burst outward, tumbling, catching
-      // the light as they go.
-      const split = GLASS.hold - GLASS.crack;
-      const outFor = split + GLASS.out;
-      broken.forEach((s) => {
-        const dist = (8 + s.d * 0.25) * rand(0.8, 1.25);
-        const turn = rand(-38, 38);
-        const at = (k) => `translate(${px(s.ux * dist * k)}, ${px(s.uy * dist * k)})`;
+      // The old name. Pieces come in threes from the hit outward (the small fan at the hit, then two rings):
+      // they strain a pixel or two as the cracks reach them, the fan breaks away first, flying on with the
+      // ship, and the rings go when the glass gives.
+      broken.forEach((s, index) => {
+        const ring = index % 3;
+        const strainAt = [GLASS.crack2, GLASS.crack3, GLASS.crack3 + 60][ring];
+        const strain = [2.5, 1.5, 0.8][ring];
+        const breaksAt = ring === 0 ? rand(300, 460) : GLASS.giveWay + (ring === 1 ? rand(0, 40) : rand(20, 80));
+        const flies = ring === 0 ? 480 : GLASS.out;
+        // Off it goes: mostly the way the ship is going, partly away from the hit.
+        const forward = ring === 0 ? 1 : 0.8;
+        const outward = ring === 0 ? 0.3 : 0.6;
+        const vx = ax * forward + s.ux * outward;
+        const vy = ay * forward + s.uy * outward;
+        const vd = Math.hypot(vx, vy) || 1;
+        const dist = ring === 0 ? rand(18, 34) : (12 + s.d * 0.3) * rand(0.8, 1.3);
+        const turn = rand(-45, 45);
+        const sx = (s.ux * 0.4 + ax * 0.6) * strain;
+        const sy = (s.uy * 0.4 + ay * 0.6) * strain;
+        const place = (k, deg, scale) => `translate(${px(sx + (vx / vd) * dist * k)}, ${px(sy + (vy / vd) * dist * k)}) rotate(${deg.toFixed(1)}deg) scale(${scale})`;
+        const total = breaksAt + flies;
         run(
           s.piece,
-          [
-            { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, filter: "brightness(1)", easing: "linear" },
-            { transform: `translate(${px(s.ux * 1.2)}, ${px(s.uy * 1.2)}) rotate(0deg) scale(1)`, opacity: 1, filter: "brightness(1.3)", offset: split / outFor, easing: "cubic-bezier(0.15, 0.75, 0.3, 1)" },
-            { transform: `${at(0.4)} rotate(${(turn * 0.35).toFixed(1)}deg) scale(0.97)`, opacity: 1, filter: "brightness(1.9)", offset: (split + GLASS.out * 0.25) / outFor, easing: "cubic-bezier(0.2, 0.6, 0.35, 1)" },
-            { transform: `${at(1)} rotate(${turn.toFixed(1)}deg) scale(0.9)`, opacity: 0, filter: "brightness(1)" }
-          ],
-          { duration: outFor, delay: GLASS.crack + rand(0, 40), fill: "both" }
+          steps(
+            [
+              [0, { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, filter: "brightness(1)", easing: "linear" }],
+              [strainAt, { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, filter: "brightness(1)", easing: "ease-out" }],
+              [strainAt + 50, { transform: place(0, turn * 0.04, 1), opacity: 1, filter: "brightness(1.35)", easing: "linear" }],
+              [breaksAt, { transform: place(0, turn * 0.04, 1), opacity: 1, filter: "brightness(1.35)", easing: "cubic-bezier(0.25, 0.7, 0.35, 1)" }],
+              [breaksAt + flies * 0.25, { transform: place(0.4, turn * 0.35, 0.97), opacity: 1, filter: "brightness(1.9)", easing: "ease-out" }],
+              [total, { transform: place(1, turn, 0.9), opacity: 0, filter: "brightness(1)" }]
+            ],
+            total
+          ),
+          { duration: total, fill: "both" }
         );
-        run(s.pane, [{ opacity: 0 }, { opacity: 1, offset: 0.2 }, { opacity: 1, offset: 0.4 }, { opacity: 0 }], { duration: GLASS.hold + GLASS.out, fill: "both" });
+        // The glass shows more as the cracks spread through it.
+        run(
+          s.pane,
+          steps(
+            [
+              [0, { opacity: 0 }],
+              [GLASS.crack1, { opacity: 0.25 }],
+              [GLASS.crack2 + 50, { opacity: 0.6 }],
+              [Math.min(GLASS.crack3 + 50, breaksAt), { opacity: 1 }],
+              [breaksAt, { opacity: 1 }],
+              [total, { opacity: 0 }]
+            ],
+            total
+          ),
+          { duration: total, fill: "both" }
+        );
       });
 
       // The new name: pieces sweep in from around the hit and lock into place, nearest first.
@@ -396,8 +459,9 @@
   }
 
   // window.ywLogo lets the meteors (meteor-shower.js) time the swap: hold() asks the logo to wait,
-  // land(point) shatters it from the spaceship's hit, land() without one swirls it. Whatever happens,
-  // a failsafe swaps it in the end.
+  // land(point) shatters it from the spaceship's hit and returns how long the glass holds (ms), so the
+  // ship can push into it for that long; land() without a point swirls it (and returns 0). Whatever
+  // happens, a failsafe swaps it in the end.
   let landed = false;
   const api = (window.ywLogo = {
     waiting: intro,
@@ -405,7 +469,7 @@
       if (!landed) api.waiting = true;
     },
     land(hit) {
-      if (landed) return;
+      if (landed) return 0;
       landed = true;
       api.waiting = false;
       const point = hitPoint(hit);
@@ -416,6 +480,7 @@
           if (intro || point) glow();
           enableHover();
         });
+      return point ? GLASS.giveWay : 0;
     }
   });
 

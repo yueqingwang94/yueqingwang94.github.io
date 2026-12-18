@@ -49,9 +49,8 @@
   const SPEED = 0.34; // px per ms for the shower and the ambient meteors: one steady pace
   const between = (min, max) => min + Math.random() * (max - min);
   // `point` is where the ship hit (window coordinates); the logo shatters from there. Without one it swirls.
-  const land = (point) => {
-    if (window.ywLogo && typeof window.ywLogo.land === "function") window.ywLogo.land(point);
-  };
+  const land = (point) =>
+    window.ywLogo && typeof window.ywLogo.land === "function" ? window.ywLogo.land(point) : 0;
 
   function geometry() {
     const width = sky.clientWidth;
@@ -64,7 +63,7 @@
     if (logo) {
       const mark = logo.getBoundingClientRect();
       if (mark.width && mark.bottom > 0 && mark.top < height) {
-        target = { x: mark.left + mark.width / 2, y: mark.top + mark.height / 2 };
+        target = { x: mark.left + mark.width / 2, y: mark.top + mark.height / 2, w: mark.width, h: mark.height };
       }
     }
     return { width, height, target, angle, dx: -Math.cos(angle), dy: -Math.sin(angle) };
@@ -131,8 +130,10 @@
     '<rect class="ship-nozzle" x="54" y="9.6" width="4.5" height="6.8" rx="1.2"/>' +
     "</svg>";
 
-  // The ship flies the strike path, speeds up at the end, and shrinks into the logo as if it dives into it.
-  function fly({ g, x, y, distance, duration, onEnd }) {
+  // The ship flies the strike path, speeding up, until its nose meets the logo. onHit() tells it how long the
+  // glass holds (ms). Like a hammer it does not stop: it slows hard and shudders as it drives into the name
+  // for that long, then breaks through and shoots off past the logo.
+  function fly({ g, x, y, distance, duration, onHit }) {
     const small = g.width < 600;
     const ship = document.createElement("span");
     ship.className = "ship";
@@ -148,21 +149,38 @@
     sky.appendChild(ship);
 
     const angle = (g.angle / DEG).toFixed(2);
-    const at = (progress) => `rotate(${angle}deg) translateX(${(-distance * progress).toFixed(1)}px)`;
-    const timing = { duration: Math.round(duration), fill: "both" };
-    const move = ship.animate([{ transform: at(0) }, { transform: at(1) }], Object.assign({ easing: "cubic-bezier(0.3, 0.2, 0.85, 0.5)" }, timing));
-    ship.animate([{ opacity: 0 }, { opacity: 1, offset: 0.06 }, { opacity: 1 }], timing);
-    body.animate(
-      [
-        { transform: "scale(1)", opacity: 1 },
-        { transform: "scale(1)", opacity: 1, offset: 0.88 },
-        { transform: "scale(0.3)", opacity: 0 }
-      ],
-      timing
-    );
-    move.onfinish = () => {
-      ship.remove();
-      if (onEnd) onEnd();
+    // `s` px along the path, `side` px across it (for the shudder).
+    const along = (s, side = 0) => `rotate(${angle}deg) translate(${(-s).toFixed(1)}px, ${side.toFixed(1)}px)`;
+    const approach = ship.animate([{ transform: along(0) }, { transform: along(distance) }], {
+      duration: Math.round(duration),
+      easing: "cubic-bezier(0.3, 0.2, 0.85, 0.5)",
+      fill: "forwards"
+    });
+    ship.animate([{ opacity: 0 }, { opacity: 1, offset: 0.06 }, { opacity: 1 }], { duration: Math.round(duration), fill: "forwards" });
+
+    approach.onfinish = () => {
+      const holds = Math.max(0, Number(onHit && onHit()) || 0);
+      const exit = Math.hypot(g.width, g.height) * 0.35 + 140; // far enough to leave the window
+      const total = holds + 340;
+      const frames = [];
+      if (holds) {
+        // Into the glass: a short push that slows to a crawl, shuddering harder as the glass strains.
+        const push = small ? 18 : 26;
+        const steps = 8;
+        for (let k = 0; k <= steps; k += 1) {
+          const t = k / steps;
+          const side = k === 0 || k === steps ? 0 : (k % 2 ? 1 : -1) * (0.5 + t * 1.5);
+          frames.push({ offset: (holds * t) / total, transform: along(distance + push * (1 - Math.pow(1 - t, 2.2)), side), easing: "linear" });
+        }
+        // The glass gives: it shoots through and away.
+        frames[frames.length - 1].easing = "cubic-bezier(0.45, 0, 0.9, 0.55)";
+        frames.push({ offset: 1, transform: along(distance + push + exit) });
+      } else {
+        frames.push({ transform: along(distance), easing: "linear" }, { transform: along(distance + exit) });
+      }
+      const through = ship.animate(frames, { duration: total, fill: "forwards" });
+      ship.animate([{ opacity: 1 }, { opacity: 1, offset: (holds + 180) / total }, { opacity: 0 }], { duration: total, fill: "forwards" });
+      through.onfinish = () => ship.remove();
     };
   }
 
@@ -177,7 +195,8 @@
       flash.addEventListener("animationend", () => flash.remove(), { once: true });
       sky.appendChild(flash);
     }
-    land(point || undefined);
+    // How long the logo's glass holds before it gives way (0 if it will not shatter).
+    return land(point || undefined);
   }
 
   // `count` meteors start over `spread` ms; then the spaceship strikes the logo.
@@ -227,15 +246,20 @@
       const toRight = (now.width + 16 - now.target.x) / Math.cos(now.angle);
       const toBottom = (now.height + 16 - now.target.y) / Math.sin(now.angle);
       const back = Math.min(toRight, toBottom);
+      // The ship strikes the near edge of the logo (where the path enters its box), nose first.
+      const edge = Math.min(now.target.w / 2 / Math.cos(now.angle), now.target.h / 2 / Math.sin(now.angle));
+      const nose = small ? 20 : 29;
+      const hit = { x: now.target.x - now.dx * edge, y: now.target.y - now.dy * edge, dx: now.dx, dy: now.dy };
       fly({
         g: now,
         x: now.target.x - now.dx * back,
         y: now.target.y - now.dy * back,
-        distance: back,
+        distance: back - edge - nose,
         duration: Math.min(1600, Math.max(1000, back / (SPEED * 2))),
-        onEnd: () => {
-          impact(geometry().target);
+        onHit: () => {
           schedule(after);
+          // If the logo was scrolled away during the flight, the names just swap.
+          return geometry().target ? impact(hit) : land();
         }
       });
     }, spread + 300);
