@@ -1,10 +1,11 @@
-/* Logo entrance and swirl.
+/* Logo entrance and name change.
    First visit of a session (homepage): the logo shows 王曰庆 while the meteor shower plays. Then a spaceship
    dives into it and meteor-shower.js calls window.ywLogo.land(point): the name cracks from the hit like a
    windscreen, shatters into glass pieces, and the pieces fly back together as Yueqing Wang.
    The first time any other page is opened in a session, its shorter shower ends the same way. Every other
-   page load swaps the names with a quick swirl (the characters are sucked into the centre of the logo on a
-   spiral and the other name streams back out), and hovering the logo (mouse or trackpad) swirls them too.
+   page load changes the name with a lap: the spaceship (ship.js) flies once round the name on a flat ring, in
+   front of it right to left and behind it left to right, and as the lap closes 王曰庆 turns into Yueqing Wang.
+   Hovering the logo (mouse or trackpad) or focusing it flies a lap to 王曰庆, and leaving flies one back.
    Everything runs on the Web Animations API with plain numbers (no CSS variables inside keyframes), which
    Safari animates as reliably as Chrome. */
 (() => {
@@ -24,12 +25,7 @@
     return;
   }
 
-  const SPEEDS = {
-    slow: { eatAt: 80, eat: 1000, stagger: 120, turn: 2.4, gap: 120, out: 760, outStagger: 30 },
-    quick: { eatAt: 0, eat: 430, stagger: 45, turn: 1.5, gap: 40, out: 440, outStagger: 14 }
-  };
-
-  const live = []; // every animation of the current swap, cancelled when it ends
+  const live = []; // every animation of the current lap, cancelled when it ends
   const run = (el, frames, timing) => {
     const animation = el.animate(frames, timing);
     live.push(animation);
@@ -42,76 +38,9 @@
     });
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-  /*----------- Letters ----------*/
-
-  // Split a name into one span per character so each can fly on its own. Undone after the swap,
-  // so the name goes back to plain text and keeps its kerning.
-  function split(el) {
-    const text = el.textContent;
-    el.textContent = "";
-    const spans = Array.from(text, (ch) => {
-      const span = document.createElement("span");
-      span.className = "logo-ch";
-      span.textContent = ch === " " ? " " : ch;
-      el.appendChild(span);
-      return span;
-    });
-    return { text, spans };
-  }
-
-  // Where each letter sits, measured from the centre of the logo, the point they swirl into and out of.
-  function offsets(spans) {
-    const box = logo.getBoundingClientRect();
-    const cx = box.left + box.width / 2;
-    const cy = box.top + box.height / 2;
-    return spans.map((span) => {
-      const r = span.getBoundingClientRect();
-      return { dx: r.left + r.width / 2 - cx, dy: r.top + r.height / 2 - cy };
-    });
-  }
-
-  // A path that falls into the centre while swirling around it, as translate() offsets from the letter's place.
-  function spiral(o, turn, steps = 8) {
-    const r0 = Math.hypot(o.dx, o.dy);
-    const a0 = Math.atan2(o.dy, o.dx);
-    const points = [];
-    for (let i = 0; i <= steps; i += 1) {
-      const t = i / steps;
-      const r = r0 * Math.pow(1 - t, 1.6);
-      const a = a0 + turn * t;
-      points.push({ t, x: Math.cos(a) * r - o.dx, y: Math.sin(a) * r - o.dy });
-    }
-    return points;
-  }
-
   const px = (n) => n.toFixed(1) + "px";
 
-  function eat(span, o, s, delay) {
-    const frames = spiral(o, s.turn).map(({ t, x, y }) => ({
-      offset: t,
-      // Stretched as it falls (it keeps its width longer than its height), spun, blurred, then gone.
-      transform: `translate(${px(x)}, ${px(y)}) rotate(${(t * s.turn * 57.3).toFixed(1)}deg) scale(${Math.max(0.01, 1 - t * t).toFixed(3)}, ${Math.max(0.01, 1 - t).toFixed(3)})`,
-      filter: `blur(${(t * t * 2.5).toFixed(2)}px)`,
-      opacity: t < 0.75 ? 1 : +(1 - (t - 0.75) / 0.25).toFixed(3)
-    }));
-    return run(span, frames, { duration: s.eat, delay, easing: "cubic-bezier(0.55, 0, 0.75, 0.45)", fill: "both" });
-  }
-
-  function emit(span, o, s, delay) {
-    const points = spiral(o, -s.turn * 0.32).reverse();
-    const frames = points.map(({ x, y }, i) => {
-      const p = i / (points.length - 1); // 0 at the centre, 1 back in its place
-      return {
-        offset: p,
-        transform: `translate(${px(x)}, ${px(y)}) rotate(${((p - 1) * 35).toFixed(1)}deg) scale(${Math.max(0.01, p).toFixed(3)})`,
-        filter: `blur(${((1 - p) * 4).toFixed(2)}px)`,
-        opacity: p < 0.15 ? +(p / 0.15).toFixed(3) : 1
-      };
-    });
-    return run(span, frames, { duration: s.out, delay, easing: "cubic-bezier(0.2, 0.7, 0.3, 1)", fill: "both" });
-  }
-
-  /*----------- Swapping the names ----------*/
+  /*----------- Showing a name ----------*/
 
   let showingCn = false;
   function show(isCn) {
@@ -126,41 +55,101 @@
     root.classList.remove("logo-intro");
   }
 
-  async function swap(toCn, speed) {
-    const s = SPEEDS[speed];
+  /*----------- The lap: the spaceship flies round the name, then it changes ----------*/
+
+  // A lap's length (ms), when in it the name starts to change (fraction of the lap), and how long that takes.
+  const LAPS = {
+    quick: { lap: 1100, changeAt: 0.88, change: 300 },
+    slow: { lap: 1500, changeAt: 0.88, change: 360 }
+  };
+
+  // A flat ring round the name it circles, like Saturn's: that name's width plus a little, kept on screen.
+  function ring(name) {
+    const box = logo.getBoundingClientRect();
+    const small = window.innerWidth < 600;
+    const ship = small ? { w: 26, h: 11, tail: 26 } : { w: 34, h: 14, tail: 40 };
+    const wide = name.getBoundingClientRect().width;
+    const cx = box.left + box.width / 2;
+    const room = Math.min(cx, window.innerWidth - cx) - ship.w / 2 - 4;
+    return { rx: Math.max(24, Math.min(wide / 2 + 18, room)), ry: small ? 9 : 11, ship };
+  }
+
+  // One lap as keyframes, from the logo's centre. The ship starts tucked behind at the upper right, comes round
+  // the right end to the front, flies right → left across the front (larger, over the letters), turns round the
+  // left end and passes behind, left → right (smaller, dimmer, under the letters), a little faster in front.
+  // At each end it narrows like a banking turn and comes out facing the other way: drawn nose-left, mirrored
+  // behind. It changes layer (z-index) only at the ends, where it is clear of the letters.
+  function lapFrames({ rx, ry }) {
+    const frames = [];
+    const steps = 48;
+    for (let i = 0; i <= steps; i += 1) {
+      const t = i / steps;
+      const u = t - (0.35 * Math.sin(2 * Math.PI * t)) / (2 * Math.PI); // how far round, eased
+      const a = -Math.PI / 5 + 2 * Math.PI * u;
+      const d = Math.sin(a); // 1 nearest the viewer (front), -1 farthest (behind)
+      const side = d >= 0 ? 1 : -1;
+      const scale = 0.85 + 0.2 * d;
+      const face = side * Math.max(0.15, Math.abs(d));
+      const pitch = -10 * Math.cos(a) * side; // nose down coming round to the front, up going behind
+      const fade = Math.min(1, t / 0.08, (1 - t) / 0.08);
+      frames.push({
+        offset: t,
+        transform: `translate(${px(rx * Math.cos(a))}, ${px(ry * d)}) rotate(${pitch.toFixed(1)}deg) scale(${(face * scale).toFixed(3)}, ${scale.toFixed(3)})`,
+        opacity: +(fade * (0.775 + 0.225 * d)).toFixed(3),
+        zIndex: d > 0 ? "2" : "0"
+      });
+    }
+    return frames;
+  }
+
+  // Hover can change its mind mid-lap: `wanted` is the name asked for last.
+  let busy = false;
+  let wanted = null;
+
+  async function lap(toCn, speed) {
+    const s = LAPS[speed];
     const from = showingCn ? cn : en;
     const to = toCn ? cn : en;
-    const gone = split(from);
-    const fromAt = offsets(gone.spans);
+    let ship = null;
+    let flight = null;
+    // ship.js draws the ship; without it the name simply changes.
+    if (typeof window.ywShip === "function") {
+      const r = ring(from);
+      ship = window.ywShip(r.ship);
+      logo.appendChild(ship);
+      flight = run(ship, lapFrames(r), { duration: s.lap, fill: "both" });
+    }
 
-    // The nearest letter goes first; the outer ones spiral in after it.
-    const order = gone.spans.map((_, i) => i).sort((i, j) => Math.hypot(fromAt[i].dx, fromAt[i].dy) - Math.hypot(fromAt[j].dx, fromAt[j].dy));
-    const eaten = order.map((i, k) => eat(gone.spans[i], fromAt[i], s, s.eatAt + k * s.stagger));
-    await done(eaten[eaten.length - 1]);
-
-    // The other name streams back out of the same point, nearest letters first.
-    const born = split(to);
-    show(toCn);
-    from.textContent = gone.text;
-    const toAt = offsets(born.spans);
-    const outward = born.spans.map((_, i) => i).sort((i, j) => Math.abs(toAt[i].dx) - Math.abs(toAt[j].dx));
-    const rank = new Map(outward.map((i, k) => [i, k]));
-    const emitted = born.spans.map((span, i) => emit(span, toAt[i], s, s.gap + rank.get(i) * s.outStagger));
-    await Promise.all(emitted.map(done));
-
-    to.textContent = born.text;
+    // As the lap closes the old name blurs away and the new one sharpens in with a glint, unless hover has
+    // changed its mind by then (a quick brush past the logo): then the ship just finishes its lap.
+    // (Timed on the animation clock, not a timer, so the change stays in step with the ship.)
+    if (flight) await done(run(logo, [], { duration: s.lap * s.changeAt }));
+    let change = null;
+    if (wanted === toCn) {
+      show(toCn);
+      run(from, [{ opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(4px)" }], { duration: s.change, easing: "ease-in" });
+      change = run(
+        to,
+        [
+          { opacity: 0, filter: "blur(4px)", transform: "scale(0.97)", textShadow: "0 0 0 rgba(201, 214, 234, 0)" },
+          { opacity: 1, filter: "blur(0.5px)", transform: "scale(1)", textShadow: "0 0 9px rgba(255, 255, 255, 0.8), 0 0 18px rgba(201, 214, 234, 0.55)", offset: 0.55 },
+          { opacity: 1, filter: "blur(0px)", transform: "scale(1)", textShadow: "0 0 0 rgba(201, 214, 234, 0)" }
+        ],
+        { duration: s.change, easing: "ease-out" }
+      );
+    }
+    await Promise.all([flight && done(flight), change && done(change)]);
+    if (ship) ship.remove();
     live.splice(0).forEach((animation) => animation.cancel());
   }
 
-  // Hover can change its mind mid-swap: run swaps until the logo shows what was asked for last.
-  let busy = false;
-  let wanted = null;
+  // Run laps until the logo shows what was asked for last.
   async function request(toCn, speed) {
     wanted = toCn;
     if (busy) return;
     busy = true;
     try {
-      while (wanted !== showingCn) await swap(wanted, speed);
+      while (wanted !== showingCn) await lap(wanted, speed);
     } finally {
       busy = false;
     }
@@ -460,8 +449,8 @@
 
   // window.ywLogo lets the meteors (meteor-shower.js) time the swap: hold() asks the logo to wait,
   // land(point) shatters it from the spaceship's hit and returns how long the glass holds (ms), so the
-  // ship can push into it for that long; land() without a point swirls it (and returns 0). Whatever
-  // happens, a failsafe swaps it in the end.
+  // ship can push into it for that long; land() without a point flies the lap instead (and returns 0).
+  // Whatever happens, a failsafe changes the name in the end.
   let landed = false;
   const api = (window.ywLogo = {
     waiting: intro,
@@ -494,7 +483,7 @@
     // If the meteors never arrive (a script failed to load), swap the names anyway.
     setTimeout(api.land, 7000);
   } else {
-    // Any other page load: the Chinese name shows for a moment, then the quick swirl swaps it, unless the
+    // Any other page load: the Chinese name shows for a moment, then the lap changes it, unless the
     // meteors asked it to wait for their last one (the first time a page is opened in a session).
     take(true);
     fontsReady()
