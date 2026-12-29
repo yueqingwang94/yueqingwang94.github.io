@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#090D15" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&amp;family=Source+Sans+3:wght@300..700&amp;family=Zhi+Mang+Xing&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="navigation-orbit.js" defer></script>
+  <script src="ship.js" defer></script>
+  <script src="logo-swirl.js" defer></script>
+  <script src="meteor-shower.js" defer></script>
+  <script src="websites.js" defer></script>
+
+  <title>Website Designs | Yueqing Wang</title>
+  <meta name="description" content="Six websites for local businesses, each designed for desktop, tablet and phone." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Website Designs · Yueqing Wang" />
+  <meta property="og:description" content="Six websites for local businesses, each designed for desktop, tablet and phone." />
+  <meta property="og:image" content="https://yueqingwang949494.github.io/images/websites-share.jpg" />
+  <meta property="og:url" content="https://yueqingwang949494.github.io/websites.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+</head>
+
+<body class="page-layout">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header p-4 p-lg-5" id="home">
+    <div class="container">
+      <div class="top-nav d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
+        <a href="index.html" class="brand-logo" aria-label="Yueqing Wang">
+          <span class="logo-text logo-cn" lang="zh-Hans" aria-hidden="true">王曰庆</span>
+          <span class="logo-text logo-en" aria-hidden="true">Yueqing Wang</span>
+        </a>
+
+        <nav aria-label="Primary navigation">
+          <ul class="nav-links d-flex flex-wrap gap-4 list-unstyled mb-0">
+            <li>
+              <a href="index.html">
+                <img src="images/planeticons/earth.png" alt="" class="nav-planet" width="12" height="12" decoding="async" />
+                <span class="nav-label">Home</span>
+              </a>
+            </li>
+            <li>
+              <a href="index.html#featured">
+                <img src="images/planeticons/icons8-neptune-58.png" alt="" class="nav-planet" width="12" height="12" decoding="async" />
+                <span class="nav-label">Projects</span>
+              </a>
+            </li>
+            <li>
+              <a href="#contact">
+                <img src="images/planeticons/Venus.png" alt="" class="nav-planet" width="12" height="12" decoding="async" />
+                <span class="nav-label">Contact</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <section class="project-hero-section py-5">
+        <div class="row align-items-center g-5 py-4 py-lg-5">
+          <div class="col-lg-5">
+            <p class="project-detail-kicker mb-3">Projects</p>
+            <h1 class="project-detail-title mb-3">Website Designs</h1>
+            <p class="project-detail-date mb-0">Six sites, each at desktop, tablet and phone size</p>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="project-overview-card">
+              <h2 class="project-overview-title mb-3">Overview</h2>
+              <p class="project-overview-text mb-0">
+                Six websites for local businesses: a dumpling house, a heating and cooling company, a dental clinic,
+                a photographer, a law firm and a real estate agency. Each one is designed for desktop, tablet and phone,
+                with its own type, colour and tone for the people it serves.
+              </p>
+              <dl class="project-meta">
+                <div><dt>Role</dt><dd>Web design, UI design</dd></div>
+                <div><dt>Platform</dt><dd>Desktop, tablet, mobile</dd></div>
+                <div><dt>Sites</dt><dd>6</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="featured-project showcase-section mt-5" aria-labelledby="showcase-title">
+      <div class="container py-5 px-4 px-lg-5">
+        <h2 class="visually-hidden" id="showcase-title">The websites</h2>
+        <!-- Pick a site with the tabs. Each screen scrolls through that site's whole page.
+             Below 992px wide, the Desktop / Tablet / Mobile switch shows one screen at a time. -->
+        <div class="showcase" data-view="desktop">
+          <div class="site-tabs" role="tablist" aria-label="Websites">
+            <button type="button" role="tab" id="tab-restaurant" aria-controls="panel-restaurant" aria-selected="true">Restaurant</button>
+            <button type="button" role="tab" id="tab-hvac" aria-controls="panel-hvac" aria-selected="false" tabindex="-1">HVAC</button>
+            <button type="button" role="tab" id="tab-dental" aria-controls="panel-dental" aria-selected="false" tabindex="-1">Dental</button>
+            <button type="button" role="tab" id="tab-photographer" aria-controls="panel-photographer" aria-selected="false" tabindex="-1">Photographer</button>
+            <button type="button" role="tab" id="tab-law-firm" aria-controls="panel-law-firm" aria-selected="false" tabindex="-1">Law firm</button>
+            <button type="button" role="tab" id="tab-real-estate" aria-controls="panel-real-estate" aria-selected="false" tabindex="-1">Real estate</button>
+          </div>
+
+          <div class="view-switch" role="group" aria-label="Screen size">
+            <button type="button" data-view="desktop" aria-pressed="true">Desktop</button>
+            <button type="button" data-view="tablet" aria-pressed="false">Tablet</button>
+            <button type="button" data-view="mobile" aria-pressed="false">Mobile</button>
+          </div>
+
+          <section class="site-panel" role="tabpanel" id="panel-restaurant" aria-labelledby="tab-restaurant">
+            <div class="site-panel-head">
+              <div class="site-heading">
+                <p class="site-count">01 / 06</p>
+                <h3 class="site-name">Little Steamer</h3>
+              </div>
+              <!-- Your idea for Little Steamer: replace this paragraph with 3–4 sentences. -->
+              <p class="site-idea">A few sentences about the idea behind this design will go here: who the site is for, what it needed to do, and why it looks the way it does.</p>
+            </div>
+            <div class="device-row">
+                <figure class="device-frame device-frame--desktop">
+                  <div class="device-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="device-screen" tabindex="0" role="region" aria-label="Little Steamer, desktop view">
+                    <img src="images/websites/restaurant-desktop.webp" width="1294" height="4492" alt="Little Steamer website, the full desktop page" loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption class="device-label">Desktop</figcaption>
+                </figure>
+                <figure class="device-frame device-frame--tablet">
+                  <div class="device-screen" tabindex="0" role="region" aria-label="Little Steamer, tablet view">
+                    <img src="images/websites/restaurant-tablet.webp" width="770" height="4657" alt="Little Steamer website, the full tablet page" loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption class="device-label">Tablet</figcaption>
+                </figure>
+                <figure class="device-frame device-frame--mobile">
+                  <div class="device-screen" tabindex="0" role="region" aria-label="Little Steamer, mobile view">
+                    <img src="images/websites/restaurant-mobile.webp" width="412" height="6534" alt="Little Steamer website, the full mobile page" loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption class="device-label">Mobile</figcaption>
+                </figure>
+            </div>
+          </section>
+          <section class="site-panel" role="tabpanel" id="panel-hvac" aria-labelledby="tab-hvac" hidden>
+            <div class="site-panel-head">
+              <div class="site-heading">
+                <p class="site-count">02 / 06</p>
+                <h3 class="site-name">Roomwell</h3>
+              </div>
+              <!-- Your idea for Roomwell: replace this paragraph with 3–4 sentences. -->
+              <p class="site-idea">A few sentences about the idea behind this design will go here: who the site is for, what it needed to do, and why it looks the way it does.</p>
+            </div>
+            <div class="device-row">
+                <figure class="device-frame device-frame--desktop">
+                  <div class="device-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="device-screen" tabindex="0" role="region" aria-label="Roomwell, desktop view">
+                    <img src="images/websites/hvac-desktop.webp" width="1294" height="7281" alt="Roomwell website, the full desktop page" loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption class="device-label">Desktop</figcaption>
+                </figure>
+                <figure class="device-frame device-frame--tablet">
+                  <div class="device-screen" tabindex="0" role="region" aria-label="Roomwell, tablet view">
+                    <img src="images/websites/hvac-tablet.webp" width="770" height="7350" alt="Roomwell website, the full tablet page" loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption class="device-label">Tablet</figcaption>
+                </figure>
+                <figure class="device-frame device-frame--mobile">
+                  <div class="device-screen" tabindex="0" role="region" aria-label="Roomwell, mobile view">
+                    <img src="images/websites/hvac-mobile.webp" width="373" height="8000" alt="Roomwell website, the full mobile page" loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption class="device-label">Mobile</figcaption>
+                </figure>
+            </div>
+          </section>
+          <section class="site-panel" role="tabpanel" id="panel-dental" aria-labelledby="tab-dental" hidden>
+            <div class="site-panel-head">
+              <div class="site-heading">
+                <p class="site-count">03 / 06</p>
+                <h3 class="site-name">Dental clinic</h3>
+              </div>
+              <!-- Your idea for Dental clinic: replace this paragraph with 3–4 sentences. -->
+              <p class="site-idea">A few sentences about the idea behind this design will go here: who the site is for, what it needed to do, and why it looks the way it does.</p>
+            </div>
+            <div class="device-row">
+                <figure class="device-frame device-frame--desktop">
+                  <div class="device-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="device-screen" tabindex="0" role="region" aria-label="Dental clinic, desktop view">
+                    <img src="images/websites/dental-desktop.webp" width="1294" height="6273" alt="Dental clinic website, the full desktop page" loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption class="device-label">Desktop</figcaption>
+                </figure>
+                <figure class="device-frame device-frame--tablet">
+                  <div class="device-screen" tabindex="0" role="region" aria-label="Dental clinic, tablet view">
+                    <img src="images/websites/dental-tablet.webp" width="770" height="6115" alt="Dental clinic website, the full tablet page" loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption class="device-label">Tablet</figcaption>
+                </figure>
+                <figure class="device-frame device-frame--mobile">
+                  <div class="device-screen" tabindex="0" role="region" aria-label="Dental clinic, mobile view">
+                    <img src="images/websites/dental-mobile.webp" width="323" height="8000" alt="Dental clinic website, the full mobile page" loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption class="device-label">Mobile</figcaption>
+                </figure>
+            </div>
+          </section>
+          <section class="site-panel" role="tabpanel" id="panel-photographer" aria-labelledby="tab-photographer" hidden>
+            <div class="site-panel-head">
+              <div class="site-heading">
+                <p class="site-count">04 / 06</p>
+                <h3 class="site-name">Photographer</h3>
+              </div>
+              <!-- Your idea for Photographer: replace this paragraph with 3–4 sentences. -->
+              <p class="site-idea">A few sentences about the idea behind this design will go here: who the site is for, what it needed to do, and why it looks the way it does.</p>
+            </div>
+            <div class="device-row">
+                <figure class="device-frame device-frame--desktop" style="--ratio: 1.7074">
+                  <div class="device-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="device-screen" tabindex="0" role="region" aria-label="Photographer, desktop view">
+                    <img src="images/websites/photographer-desktop.webp" width="1284" height="752" alt="Photographer website, the full desktop page" loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption class="device-label">Desktop</figcaption>
+                </figure>
+                <figure class="device-frame device-frame--tablet" style="--ratio: 1.2045">
+                  <div class="device-screen" tabindex="0" role="region" aria-label="Photographer, tablet view">
+                    <img src="images/websites/photographer-tablet.webp" width="972" height="807" alt="Photographer website, the full tablet page" loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption class="device-label">Tablet</figcaption>
+                </figure>
+                <figure class="device-frame device-frame--mobile">
+                  <div class="device-screen" tabindex="0" role="region" aria-label="Photographer, mobile view">
+                    <img src="images/websites/photographer-mobile.webp" width="372" height="1492" alt="Photographer website, the full mobile page" loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption class="device-label">Mobile</figcaption>
+                </figure>
+            </div>
+          </section>
+          <section class="site-panel" role="tabpanel" id="panel-law-firm" aria-labelledby="tab-law-firm" hidden>
+            <div class="site-panel-head">
+              <div class="site-heading">
+                <p class="site-count">05 / 06</p>
+                <h3 class="site-name">Law firm</h3>
+              </div>
+              <!-- Your idea for Law firm: replace this paragraph with 3–4 sentences. -->
+              <p class="site-idea">A few sentences about the idea behind this design will go here: who the site is for, what it needed to do, and why it looks the way it does.</p>
+            </div>
+            <div class="device-row">
+                <figure class="device-frame device-frame--desktop">
+                  <div class="device-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="device-screen" tabindex="0" role="region" aria-label="Law firm, desktop view">
+                    <img src="images/websites/law-firm-desktop.webp" width="1294" height="4640" alt="Law firm website, the full desktop page" loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption class="device-label">Desktop</figcaption>
+                </figure>
+                <figure class="device-frame device-frame--tablet">
+                  <div class="device-screen" tabindex="0" role="region" aria-label="Law firm, tablet view">
+                    <img src="images/websites/law-firm-tablet.webp" width="770" height="4487" alt="Law firm website, the full tablet page" loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption class="device-label">Tablet</figcaption>
+                </figure>
+                <figure class="device-frame device-frame--mobile">
+                  <div class="device-screen" tabindex="0" role="region" aria-label="Law firm, mobile view">
+                    <img src="images/websites/law-firm-mobile.webp" width="412" height="6571" alt="Law firm website, the full mobile page" loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption class="device-label">Mobile</figcaption>
+                </figure>
+            </div>
+          </section>
+          <section class="site-panel" role="tabpanel" id="panel-real-estate" aria-labelledby="tab-real-estate" hidden>
+            <div class="site-panel-head">
+              <div class="site-heading">
+                <p class="site-count">06 / 06</p>
+                <h3 class="site-name">Terravale</h3>
+              </div>
+              <!-- Your idea for Terravale: replace this paragraph with 3–4 sentences. -->
+              <p class="site-idea">A few sentences about the idea behind this design will go here: who the site is for, what it needed to do, and why it looks the way it does.</p>
+            </div>
+            <div class="device-row">
+                <figure class="device-frame device-frame--desktop">
+                  <div class="device-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="device-screen device-screen--video">
+                    <video class="screen-video" muted loop playsinline preload="none" data-poster="images/websites/real-estate-desktop-poster.webp" aria-label="Terravale website, scrolling through the desktop page">
+                      <source src="images/websites/real-estate-desktop.mp4" type="video/mp4" />
+                      <source src="images/websites/real-estate-desktop.webm" type="video/webm" />
+                    </video>
+                    <button type="button" class="video-toggle">Pause</button>
+                  </div>
+                  <div class="device-screen device-screen--still" tabindex="0" role="region" aria-label="Terravale, desktop view">
+                    <img src="images/websites/real-estate-desktop.webp" width="1294" height="7522" alt="Terravale website, the full desktop page" loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption class="device-label">Desktop</figcaption>
+                </figure>
+                <figure class="device-frame device-frame--tablet">
+                  <div class="device-screen" tabindex="0" role="region" aria-label="Terravale, tablet view">
+                    <img src="images/websites/real-estate-tablet.webp" width="770" height="6672" alt="Terravale website, the full tablet page" loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption class="device-label">Tablet</figcaption>
+                </figure>
+                <figure class="device-frame device-frame--mobile">
+                  <div class="device-screen" tabindex="0" role="region" aria-label="Terravale, mobile view">
+                    <img src="images/websites/real-estate-mobile.webp" width="412" height="7065" alt="Terravale website, the full mobile page" loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption class="device-label">Mobile</figcaption>
+                </figure>
+            </div>
+          </section>
+
+          <p class="device-hint">Scroll inside a screen to see the whole page.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer mt-5" id="contact">
+    <div class="container py-5 px-4 px-lg-5 footer-content">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <div class="footer-brand">
+            <div class="footer-logo-mark">YW</div>
+
+            <div>
+              <p class="footer-logo-text mb-2">Yueqing Wang</p>
+              <p class="footer-info mb-0">
+                UI / UX designer focused on simple, thoughtful, and visually engaging digital experiences.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h4 class="footer-title mb-3">Quick Links</h4>
+          <ul class="footer-links list-unstyled mb-0">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#featured">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <h4 class="footer-title mb-3">Info</h4>
+          <ul class="footer-links list-unstyled mb-0">
+            <li><a href="mailto:yueqingwang94@gmail.com">yueqingwang94<wbr />@gmail.com</a></li>
+            <li><span>Charlotte, NC</span></li>
+            <li><span>Open to full-time UI/UX roles</span></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3">
+          <h4 class="footer-title mb-3">Socials</h4>
+          <div class="footer-socials">
+            <a href="https://www.linkedin.com/in/yueqingwang94/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom mt-5 pt-4">
+        <p class="footer-meta mb-0">© 2026 Yueqing Wang. All rights reserved.</p>
+        <p class="footer-meta mb-0">Designed and built by Yueqing Wang.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
