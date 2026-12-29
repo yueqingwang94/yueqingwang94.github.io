@@ -174,7 +174,8 @@ span {
   font-style: normal;
 }
 
-.nav-links a {
+.nav-links > li > a,
+.nav-projects-toggle {
   --orbit-radius: 38px;
   position: relative;
   display: inline-flex;
@@ -208,14 +209,187 @@ span {
 }
 
 /* Without the script, hover still lifts the planet to the top right. navigation-orbit.js takes over from here. */
-.nav-links a:is(:hover, :focus-visible) .nav-planet {
+.nav-links > li > :is(a, button):is(:hover, :focus-visible) .nav-planet {
   transform:
     translate(-50%, -50%)
     rotate(315deg) translateX(var(--orbit-radius)) rotate(-315deg);
 }
 
-.nav-links a:is(:hover, :focus-visible) {
+.nav-links > li > :is(a, button):is(:hover, :focus-visible),
+.nav-projects-toggle[aria-expanded="true"] {
   color: var(--color-accent-100);
+}
+
+/*----------- Projects menu (projects-menu.js) ----------*/
+/* "Projects" is a button that opens a list of the projects, grouped by kind of work like the homepage. */
+
+.nav-projects {
+  position: relative;
+}
+
+.nav-projects-toggle {
+  gap: 6px;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.nav-chevron {
+  position: relative;
+  z-index: 1;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s ease;
+}
+
+.nav-projects-toggle[aria-expanded="true"] .nav-chevron {
+  transform: rotate(180deg);
+}
+
+.projects-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  z-index: 20;
+  display: none;
+  width: 300px;
+  padding: 8px;
+  border: 1px solid rgba(var(--color-white-rgb), 0.14);
+  border-radius: 16px;
+  background: rgba(var(--color-black-rgb), 0.92);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transform: translateX(-50%);
+  text-align: left;
+}
+
+/* Bridges the gap under the button, so the mouse can cross to the panel. */
+.projects-menu::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -10px;
+  height: 10px;
+}
+
+.projects-menu.is-open,
+html:not(.nav-js) .nav-projects:focus-within .projects-menu {
+  display: block;
+  animation: projects-menu-in 0.18s ease-out;
+}
+
+@keyframes projects-menu-in {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+
+.projects-menu-kind {
+  margin: 10px 12px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(var(--color-white-soft-rgb), 0.55);
+}
+
+.projects-menu-kind:first-child {
+  margin-top: 6px;
+}
+
+.projects-menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.projects-menu a {
+  position: relative;
+  display: block;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--color-white-soft);
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.projects-menu a:is(:hover, :focus-visible) {
+  background: rgba(var(--color-white-rgb), 0.08);
+}
+
+.projects-menu a:focus-visible {
+  outline: 2px solid var(--color-accent-100);
+  outline-offset: -2px;
+}
+
+.projects-menu-name {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.projects-menu-note {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 18px;
+  color: rgba(var(--color-white-soft-rgb), 0.62);
+}
+
+.projects-menu a[aria-current="page"] .projects-menu-name {
+  color: var(--color-accent-100);
+}
+
+.projects-menu-all {
+  margin-top: 9px;
+  font-size: 14px;
+  color: rgba(var(--color-white-soft-rgb), 0.8);
+}
+
+.projects-menu-all::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 12px;
+  right: 12px;
+  height: 1px;
+  background: rgba(var(--color-white-rgb), 0.12);
+}
+
+/* Phones: the menu row wraps under the name, so the panel lines up with the row's left edge. */
+@media (max-width: 767.98px) {
+  .nav-links {
+    position: relative;
+  }
+
+  .nav-projects {
+    position: static;
+  }
+
+  .projects-menu {
+    left: 0;
+    width: min(320px, calc(100vw - 64px));
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-menu.is-open {
+    animation: none;
+  }
+
+  .nav-chevron {
+    transition: none;
+  }
 }
 
 .link-button {
@@ -308,6 +482,11 @@ span {
 .intro-section {
   position: relative;
   z-index: 2;
+}
+
+/* The menu row sits above the hero, so the Projects panel opens over it. */
+.top-nav {
+  z-index: 3;
 }
 
 /* Meteors, after the shadcn "Meteors" background: a bright head and a thin tail that fades out.
@@ -1197,7 +1376,7 @@ span {
   .nav-links {
     gap: 18px !important;
   }
-  .nav-links a {
+  .nav-links > li > :is(a, button) {
     padding-inline: 6px;
   }
   .planet-portrait {
@@ -1230,8 +1409,8 @@ span {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav-links a .nav-planet,
-  .nav-links a:is(:hover, :focus-visible) .nav-planet {
+  .nav-links > li > :is(a, button) .nav-planet,
+  .nav-links > li > :is(a, button):is(:hover, :focus-visible) .nav-planet {
     animation: none;
     transition: none;
     transform:

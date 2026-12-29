@@ -17,7 +17,8 @@
 
   const orbits = [];
 
-  document.querySelectorAll(".nav-links a").forEach((link) => {
+  // The menu's own links, and the Projects button that opens its list of projects (projects-menu.js).
+  document.querySelectorAll(".nav-links > li > a, .nav-links > li > button").forEach((link) => {
     const planet = link.querySelector(".nav-planet");
     if (!planet) return;
 
