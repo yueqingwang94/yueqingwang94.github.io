@@ -147,12 +147,17 @@
 </header>
 
 <main id="main" tabindex="-1">
-  <section class="featured-project mt-5" id="featured">
+  <!-- Projects, one section per kind of work. To add a project, copy a project's heading and row into its section,
+       or copy a whole section for a new kind of work. Add it to the Projects menu at the top of each page too. -->
+  <div class="project-groups" id="projects">
+  <span class="anchor-alias" id="featured" aria-hidden="true"></span><!-- keeps older /#featured links working -->
+
+  <section class="featured-project mt-5" id="app-design" aria-labelledby="app-design-title">
     <div class="container py-5 px-4 px-lg-5">
       <div class="row g-5">
         <div class="col-12">
           <div class="section-heading" data-reveal>
-            <h2 class="section-title">Featured Projects</h2>
+            <h2 class="section-title" id="app-design-title">App Design</h2>
             <h3 class="project-title mb-0">Online Book Reading App</h3>
           </div>
         </div>
@@ -193,16 +198,21 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="row g-5 mt-5 pt-lg-4">
+  <section class="featured-project mt-5" id="web-design" aria-labelledby="web-design-title">
+    <div class="container py-5 px-4 px-lg-5">
+      <div class="row g-5">
         <div class="col-12">
           <div class="section-heading" data-reveal>
+            <h2 class="section-title" id="web-design-title">Web Design</h2>
             <h3 class="project-title mb-0">Website Designs</h3>
           </div>
         </div>
       </div>
 
-      <!-- The second project mirrors the first: picture on the right (scroll-scatter.js reads featured-row--flip). -->
+      <!-- This section mirrors the one above: picture on the right (scroll-scatter.js reads featured-row--flip). -->
       <div class="row align-items-center g-5 mt-1 featured-row featured-row--flip">
         <div class="col-lg-6 order-lg-2">
           <div class="project-preview-wrap" data-reveal style="--i: 1">
@@ -240,6 +250,7 @@
       </div>
     </div>
   </section>
+  </div>
 </main>
 
 <footer class="site-footer mt-5" id="contact">
@@ -262,7 +273,7 @@
         <h4 class="footer-title mb-3">Quick Links</h4>
         <ul class="footer-links list-unstyled mb-0">
           <li><a href="#home">Home</a></li>
-          <li><a href="#featured">Projects</a></li>
+          <li><a href="#projects">Projects</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </div>

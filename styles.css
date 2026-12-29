@@ -1004,6 +1004,13 @@ html:not(.nav-js) .nav-projects:focus-within .projects-menu {
   margin-left: auto;
 }
 
+/* Older links to /#featured land here, at the top of the projects. */
+.anchor-alias {
+  display: block;
+  height: 0;
+  scroll-margin-top: 24px;
+}
+
 /* A project with its picture on the right keeps its text to the left edge. */
 @media (min-width: 992px) {
   .featured-row--flip .project-copy {
