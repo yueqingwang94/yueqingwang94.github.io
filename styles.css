@@ -817,6 +817,14 @@ span {
   margin-left: auto;
 }
 
+/* A project with its picture on the right keeps its text to the left edge. */
+@media (min-width: 992px) {
+  .featured-row--flip .project-copy {
+    margin-left: 0;
+    margin-right: auto;
+  }
+}
+
 .project-date {
   color: var(--text-3);
   font-size: 14px;
@@ -904,6 +912,11 @@ span {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* A collage must show whole: where the card is taller (phones), its own colour fills the rest. */
+.project-preview-img--whole {
+  object-fit: contain;
 }
 
 /*----------- Footer ----------*/

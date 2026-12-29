@@ -83,7 +83,11 @@
   }
 
   // Homepage
-  pair(".featured-project .project-preview-wrap", ".featured-project .project-copy");
+  // (each project's picture and text meet in the middle; a flipped row has its picture on the right)
+  pair(
+    ".featured-row:not(.featured-row--flip) .project-preview-wrap, .featured-row--flip .project-copy",
+    ".featured-row:not(.featured-row--flip) .project-copy, .featured-row--flip .project-preview-wrap"
+  );
 
   // Case study
   scatter(".sgx-row--top", ":scope > *", 0.8);
