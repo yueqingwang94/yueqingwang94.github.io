@@ -1,6 +1,6 @@
 /* Website Designs page (websites.html): six sites in tabs, each shown as desktop, tablet and mobile screens.
    - Tabs follow the usual pattern: click, or Left/Right arrows (wrapping), Home and End. The address bar
-     keeps the open site (websites.html#law-firm), so a site can be linked to.
+     keeps the open site (websites#law-firm), so a site can be linked to.
    - Below 992px the screens can't sit side by side: the Desktop / Tablet / Mobile switch picks one, and it
      stays picked from site to site.
    - Terravale's desktop screen plays a recording of the site, muted, only while it can be seen, with a
