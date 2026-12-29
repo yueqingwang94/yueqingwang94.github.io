@@ -48,7 +48,7 @@
   const DEG = Math.PI / 180;
   const SPEED = 0.34; // px per ms for the shower and the ambient meteors: one steady pace
   const between = (min, max) => min + Math.random() * (max - min);
-  // `point` is where the ship hit (window coordinates); the logo shatters from there. Without one it swirls.
+  // `point` is where the ship hit (window coordinates); the logo shatters from there. Without one the ship flies its lap instead.
   const land = (point) =>
     window.ywLogo && typeof window.ywLogo.land === "function" ? window.ywLogo.land(point) : 0;
 

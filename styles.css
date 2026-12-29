@@ -4416,3 +4416,327 @@ main > section {
     font-size: 12px;
   }
 }
+
+/*----------- Website Designs page (websites.html) ----------*/
+/* Six sites in tabs. Each site shows its desktop, tablet and phone screens; every screen scrolls through
+   the whole page. At 992px and up the three sit in one row with screens of equal height: each frame grows
+   by its screen's width-to-height ratio (--ratio), so the heights come out the same. Below 992px the
+   Desktop / Tablet / Mobile switch shows one screen at a time (websites.js sets data-view). */
+
+.showcase-section {
+  overflow: visible;
+}
+
+.showcase {
+  scroll-margin-top: 24px;
+}
+
+.site-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+
+.site-tabs [role="tab"],
+.view-switch button {
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid var(--line-1);
+  background: transparent;
+  color: var(--text-2);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.site-tabs [role="tab"]:hover,
+.view-switch button:hover {
+  border-color: rgba(var(--tint-rgb), 0.28);
+  color: var(--text-1);
+}
+
+.site-tabs [role="tab"][aria-selected="true"],
+.view-switch button[aria-pressed="true"] {
+  border-color: var(--accent-fill);
+  background: var(--accent-fill);
+  color: var(--on-accent-fill);
+}
+
+.site-tabs [role="tab"]:focus-visible,
+.view-switch button:focus-visible,
+.device-screen:focus-visible,
+.video-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* The site's name, and the few sentences on the idea behind it. */
+.site-panel-head {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 16px 48px;
+  align-items: start;
+  margin-bottom: 40px;
+}
+
+.site-count {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.site-name {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--text-1);
+}
+
+.site-idea {
+  max-width: 60ch;
+  margin: 0;
+  padding-top: 8px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--text-2);
+}
+
+/* The three screens. */
+.device-row {
+  display: flex;
+  gap: 28px;
+  align-items: flex-end;
+}
+
+.device-frame {
+  --ratio: 1.7778; /* 16:9; a frame whose screenshot is a single screen sets its own */
+  position: relative;
+  flex: var(--ratio) 1 0;
+  min-width: 0;
+  margin: 0;
+}
+
+.device-frame--tablet {
+  --ratio: 0.75; /* 3:4 */
+}
+
+.device-frame--mobile {
+  --ratio: 0.4615; /* 9:19.5 */
+}
+
+.device-screen {
+  position: relative;
+  aspect-ratio: var(--ratio);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-black-soft);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--tint-rgb), 0.3) transparent;
+}
+
+.device-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.device-screen::-webkit-scrollbar {
+  width: 6px;
+}
+
+.device-screen::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: rgba(var(--tint-rgb), 0.3);
+}
+
+/* Desktop: a browser window. */
+.device-frame--desktop {
+  border-radius: 12px;
+  border: 1px solid rgba(var(--tint-rgb), 0.14);
+  background: var(--surface-2);
+  box-shadow: var(--shadow-card);
+}
+
+.device-bar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line-1);
+}
+
+.device-frame--desktop .device-screen {
+  border-radius: 0 0 11px 11px;
+}
+
+.device-bar span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(var(--tint-rgb), 0.22);
+}
+
+/* Tablet and phone: a dark bezel around a rounded screen. */
+.device-frame--tablet,
+.device-frame--mobile {
+  border: 1px solid rgba(var(--tint-rgb), 0.16);
+  background: #0b0f17;
+  box-shadow: var(--shadow-card);
+}
+
+.device-frame--tablet {
+  padding: 10px;
+  border-radius: 22px;
+}
+
+.device-frame--tablet .device-screen {
+  border-radius: 12px;
+}
+
+.device-frame--mobile {
+  padding: 7px;
+  border-radius: 26px;
+}
+
+.device-frame--mobile .device-screen {
+  border-radius: 20px;
+}
+
+/* Which screen it is, under each frame. Below 992px the switch says it instead. */
+.device-label {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.device-hint {
+  margin: 64px 0 0;
+  font-size: 14px;
+  color: var(--text-3);
+  text-align: center;
+}
+
+/* Terravale's desktop screen: a recording of the site, with a pause button. */
+.device-screen--video {
+  overflow: hidden;
+}
+
+.device-screen--video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.device-screen--still {
+  display: none;
+}
+
+.video-toggle {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  min-height: 32px;
+  padding: 0 14px;
+  border: 1px solid rgba(var(--color-white-rgb), 0.24);
+  border-radius: 999px;
+  background: rgba(var(--color-black-rgb), 0.66);
+  color: var(--color-white-soft);
+  font-size: 13px;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .device-screen--video {
+    display: none;
+  }
+
+  .device-screen--still {
+    display: block;
+  }
+}
+
+.view-switch {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  .site-panel-head {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 28px;
+  }
+
+  .site-tabs {
+    margin-bottom: 32px;
+  }
+
+  .view-switch {
+    display: inline-flex;
+    gap: 4px;
+    margin-bottom: 28px;
+    padding: 4px;
+    border: 1px solid var(--line-1);
+    border-radius: 999px;
+  }
+
+  .view-switch button {
+    min-height: 40px;
+    padding: 0 16px;
+    border-color: transparent;
+  }
+
+  .device-row {
+    display: block;
+  }
+
+  .device-frame {
+    margin: 0 auto;
+  }
+
+  .device-frame--tablet {
+    max-width: 420px;
+  }
+
+  .device-frame--mobile {
+    max-width: 260px;
+  }
+
+  .device-label {
+    display: none;
+  }
+
+  .device-hint {
+    margin-top: 24px;
+  }
+
+  .showcase[data-view="desktop"] .device-frame:not(.device-frame--desktop),
+  .showcase[data-view="tablet"] .device-frame:not(.device-frame--tablet),
+  .showcase[data-view="mobile"] .device-frame:not(.device-frame--mobile) {
+    display: none;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .site-tabs [role="tab"] {
+    padding: 0 16px;
+    font-size: 14px;
+  }
+}
