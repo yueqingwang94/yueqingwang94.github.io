@@ -1,8 +1,8 @@
-Add your portrait to this folder before you publish the site:
+Add your portrait to this folder before you share the site:
 
-  pexels-kyi-htetlinn-2160738647-37281839.jpg
+  portrait.jpg
 
-That is the file name index.html uses for the photo inside the planet on the homepage.
-A square photo, at least 800 x 800 pixels, works best.
+A square photo, at least 800 x 800 pixels, works best. Then follow the note
+above the planet in index.html (search for "Your portrait goes here").
 
 Every other image the site needs is already here.

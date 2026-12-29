@@ -546,6 +546,14 @@ span {
     inset 12px 12px 24px rgba(var(--color-white-rgb), 0.08);
 }
 
+/* Until the portrait is added (see index.html), the planet shows its own surface: bands of the site's blues. */
+.planet-photo-wrap--empty {
+  background:
+    radial-gradient(circle at 32% 28%, rgba(var(--color-accent-100-rgb), 0.5), transparent 58%),
+    repeating-linear-gradient(-16deg, rgba(var(--color-white-rgb), 0.06) 0 12px, transparent 12px 30px),
+    linear-gradient(160deg, var(--color-accent-300) 0%, #26344d 48%, var(--color-black-soft) 100%);
+}
+
 .planet-photo {
   display: block;
   width: 100%;

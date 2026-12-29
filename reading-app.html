@@ -20,11 +20,12 @@
   <script src="case-nav.js" defer></script>
 
   <title>Online Book Reading App | Yueqing Wang</title>
-  <meta name="description" content="Case study: an online book reading app that helps people build a lasting reading habit, from survey research and personas to wireframes, user testing and 24 final screens." />
+  <meta name="description" content="Case study: an online book reading app that helps people build a lasting reading habit, from survey research and personas to wireframes and 24 final screens." />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Online Book Reading App · Case study by Yueqing Wang" />
-  <meta property="og:description" content="From survey research and personas to wireframes, user testing and 24 final screens." />
-  <meta property="og:image" content="images/project-preview.jpg" />
+  <meta property="og:description" content="From survey research and personas to wireframes and 24 final screens." />
+  <meta property="og:image" content="https://yueqingwang949494.github.io/images/project-preview.jpg" />
+  <meta property="og:url" content="https://yueqingwang949494.github.io/reading-app.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -113,7 +114,6 @@
           <li><a href="#insights">Insights</a></li>
           <li><a href="#ideation">Ideation</a></li>
           <li><a href="#wireframes">Wireframes</a></li>
-          <li><a href="#user-testing">Testing</a></li>
           <li><a href="#style-guide">Style guide</a></li>
           <li><a href="#final-design">Final design</a></li>
         </ul>
@@ -718,123 +718,6 @@
             <li><strong>Tools where you need them.</strong> Selection tools float right above the sentence, and the top comment rises in a sheet you can drag up.</li>
             <li><strong>A real conversation.</strong> Replies open over the page, with likes and a reply button on each, and a reply field that stays in place.</li>
           </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 11: user testing on the discussion flow.
-         Sample results written for the case study draft: replace them with your real session notes. -->
-    <section class="featured-project ut-section mt-5" id="user-testing" aria-labelledby="ut-title">
-      <div class="container py-5 px-4 px-lg-5">
-        <div class="ut-top" data-reveal>
-          <div>
-            <h2 class="section-title" id="ut-title">User Testing</h2>
-            <h3 class="project-title mb-0">Five readers try the discussion flow</h3>
-          </div>
-          <p class="ut-intro">
-            I invited five people from my survey back to try the discussion wireframes: two who read fewer than six
-            books a year and three who read more. Each session was one on one, and they thought aloud as they went.
-          </p>
-        </div>
-
-        <dl class="ut-stats" data-reveal style="--i: 1">
-          <div><dt>Participants</dt><dd>5</dd></div>
-          <div><dt>Reader groups</dt><dd>2</dd></div>
-          <div><dt>Tasks</dt><dd>3</dd></div>
-          <div><dt>Minutes each</dt><dd>20</dd></div>
-        </dl>
-
-        <div class="ut-body">
-          <div class="ut-results" data-reveal style="--i: 1">
-            <h4 class="ut-label">Task results</h4>
-            <table class="ut-table">
-              <caption class="visually-hidden">Task results for five participants. Under 6 and over 6 mean books read a year.</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Task</th>
-                  <th scope="col">P1<span>&lt;6</span></th>
-                  <th scope="col">P2<span>&lt;6</span></th>
-                  <th scope="col">P3<span>&gt;6</span></th>
-                  <th scope="col">P4<span>&gt;6</span></th>
-                  <th scope="col">P5<span>&gt;6</span></th>
-                  <th scope="col">Alone</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Find what others said about a sentence</th>
-                  <td><span class="ut-dot is-help"></span><span class="visually-hidden">With a hint</span></td>
-                  <td><span class="ut-dot is-done"></span><span class="visually-hidden">On their own</span></td>
-                  <td><span class="ut-dot is-help"></span><span class="visually-hidden">With a hint</span></td>
-                  <td><span class="ut-dot is-done"></span><span class="visually-hidden">On their own</span></td>
-                  <td><span class="ut-dot is-done"></span><span class="visually-hidden">On their own</span></td>
-                  <td class="ut-score">3/5</td>
-                </tr>
-                <tr>
-                  <th scope="row">Read every reply to a comment</th>
-                  <td><span class="ut-dot is-done"></span><span class="visually-hidden">On their own</span></td>
-                  <td><span class="ut-dot is-done"></span><span class="visually-hidden">On their own</span></td>
-                  <td><span class="ut-dot is-done"></span><span class="visually-hidden">On their own</span></td>
-                  <td><span class="ut-dot is-done"></span><span class="visually-hidden">On their own</span></td>
-                  <td><span class="ut-dot is-done"></span><span class="visually-hidden">On their own</span></td>
-                  <td class="ut-score">5/5</td>
-                </tr>
-                <tr>
-                  <th scope="row">Reply to a comment</th>
-                  <td><span class="ut-dot is-done"></span><span class="visually-hidden">On their own</span></td>
-                  <td><span class="ut-dot is-help"></span><span class="visually-hidden">With a hint</span></td>
-                  <td><span class="ut-dot is-done"></span><span class="visually-hidden">On their own</span></td>
-                  <td><span class="ut-dot is-done"></span><span class="visually-hidden">On their own</span></td>
-                  <td><span class="ut-dot is-done"></span><span class="visually-hidden">On their own</span></td>
-                  <td class="ut-score">4/5</td>
-                </tr>
-              </tbody>
-            </table>
-            <p class="ut-key" aria-hidden="true">
-              <span><span class="ut-dot is-done"></span>On their own</span>
-              <span><span class="ut-dot is-help"></span>With a hint</span>
-              <span>&lt;6 / &gt;6 books a year</span>
-            </p>
-          </div>
-
-          <div class="ut-findings" data-reveal style="--i: 2">
-            <h4 class="ut-label">What I changed</h4>
-            <ol class="ut-list">
-              <li class="ut-item">
-                <div class="ut-saw">
-                  <p class="ut-tag">Observed</p>
-                  <p class="ut-text">Two people scrolled past the comment marker. It looked like part of the page, not something to tap.</p>
-                </div>
-                <svg class="ut-arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h34" /><path d="M29 2l7 6-7 6" /></svg>
-                <div class="ut-fix">
-                  <p class="ut-tag">Changed</p>
-                  <p class="ut-text">Commented sentences now get a soft underline, the marker sits in the margin with its count, and first-time readers see a one-time tip.</p>
-                </div>
-              </li>
-              <li class="ut-item">
-                <div class="ut-saw">
-                  <p class="ut-tag">Observed</p>
-                  <p class="ut-text">In the replies sheet, people lost sight of the sentence they were discussing, and one was not sure who a reply would go to.</p>
-                </div>
-                <svg class="ut-arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h34" /><path d="M29 2l7 6-7 6" /></svg>
-                <div class="ut-fix">
-                  <p class="ut-tag">Changed</p>
-                  <p class="ut-text">The sentence now stays pinned at the top of the sheet, and the reply field shows who you are replying to.</p>
-                </div>
-              </li>
-              <li class="ut-item">
-                <div class="ut-saw">
-                  <p class="ut-tag">Observed</p>
-                  <p class="ut-text">The three frequent readers worried that comments on later pages would spoil the story.</p>
-                </div>
-                <svg class="ut-arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h34" /><path d="M29 2l7 6-7 6" /></svg>
-                <div class="ut-fix">
-                  <p class="ut-tag">Changed</p>
-                  <p class="ut-text">Comments past your current page stay hidden behind a spoiler tag until you get there.</p>
-                </div>
-              </li>
-            </ol>
-          </div>
         </div>
       </div>
     </section>
