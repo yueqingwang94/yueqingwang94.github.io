@@ -301,7 +301,7 @@ html:not(.nav-js) .nav-projects:focus-within .projects-menu {
   color: rgba(var(--color-white-soft-rgb), 0.55);
 }
 
-.projects-menu-kind:first-child {
+.projects-menu-kind:first-of-type {
   margin-top: 6px;
 }
 
@@ -355,6 +355,56 @@ html:not(.nav-js) .nav-projects:focus-within .projects-menu {
   color: rgba(var(--color-white-soft-rgb), 0.8);
 }
 
+/* The space scene along the right edge (projects-menu.js draws it). It sits behind the list, which keeps the
+   left 226px of the panel, so it never covers the text. */
+.projects-menu.has-art {
+  width: 340px;
+  padding-right: 104px;
+}
+
+.projects-menu-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: 15px;
+  pointer-events: none;
+}
+
+.projects-menu-art svg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 120px;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Each time the menu opens, the rocket climbs its trail. */
+.projects-menu.is-open .pm-rocket {
+  animation: pm-rocket-climb 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.projects-menu.is-open .pm-trail {
+  animation: pm-trail-in 0.9s ease-out both;
+}
+
+@keyframes pm-rocket-climb {
+  from {
+    opacity: 0;
+    transform: translate(0, 90px);
+  }
+  35% {
+    opacity: 1;
+  }
+}
+
+@keyframes pm-trail-in {
+  from {
+    opacity: 0;
+  }
+}
+
 .projects-menu-all::before {
   content: "";
   position: absolute;
@@ -380,10 +430,22 @@ html:not(.nav-js) .nav-projects:focus-within .projects-menu {
     width: min(320px, calc(100vw - 64px));
     transform: none;
   }
+
+  /* A narrower panel: the scene slides a little past the right edge so the names still fit. */
+  .projects-menu.has-art {
+    width: min(320px, calc(100vw - 64px));
+    padding-right: 92px;
+  }
+
+  .projects-menu-art svg {
+    right: -10px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .projects-menu.is-open {
+  .projects-menu.is-open,
+  .projects-menu.is-open .pm-rocket,
+  .projects-menu.is-open .pm-trail {
     animation: none;
   }
 
